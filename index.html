@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Tamagotchi Paradise 塔麻可吉樂園｜全景進化樹狀圖 &amp; 培育圖鑑</title>
+<title>塔麻可吉樂園｜全景進化樹狀圖 &amp; 培育圖鑑</title>
 <link id="mametchiFavicon" rel="icon" type="image/png" href="" />
 <style>
   :root {
@@ -231,51 +231,38 @@
     align-items: center;
     justify-content: center;
   }
-  .src-badge {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    font-size: 9px;
-    font-weight: 700;
-    padding: 1px 5px;
-    border-radius: 6px;
-    background: rgba(255,255,255,0.92);
-    color: #5b21b6;
-    border: 1px solid rgba(139,92,246,0.25);
-    pointer-events: none;
-  }
-  .src-badge.custom { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
-  .src-badge.illus { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
 
-  /* Pixel Food Sprite Above Teen Label */
-  .teen-food-img-box {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    background: #fffdf7;
-    border: 1.5px solid #fde68a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin-bottom: 4px;
-    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
-    image-rendering: pixelated;
-  }
-  .teen-food-img-box img { width: 88%; height: 88%; object-fit: contain; }
+  /* Food Pill with Official Food Image */
   .food-pill {
-    margin-top: 4px;
+    margin-top: 5px;
     font-size: 11px;
     font-weight: 800;
     background: var(--amber-soft);
     color: #92400e;
-    padding: 2px 8px;
+    padding: 3px 8px 3px 4px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     border: 1px solid #fcd34d;
     max-width: 100%;
+  }
+  .food-pill-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: #ffffff;
+    border: 1px solid #fde68a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .food-pill-thumb img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
   }
 
   /* OVERVIEW TREE */
@@ -482,7 +469,7 @@
   .branches-col { display: flex; flex-direction: column; gap: 10px; }
   .branch-row {
     display: grid;
-    grid-template-columns: 160px 1fr;
+    grid-template-columns: 165px 1fr;
     gap: 10px;
     align-items: center;
     background: #fff;
@@ -543,7 +530,7 @@
     margin-bottom: 5px;
   }
   .node-cond.secret { background: #fce7f3; color: #be185d; }
-  .node-name { font-size: 11px; font-weight: 800; margin-top: 5px; line-height: 1.2; }
+  .node-name { font-size: 12px; font-weight: 800; margin-top: 5px; line-height: 1.2; }
   .owned-check {
     position: absolute;
     top: 5px;
@@ -758,12 +745,12 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-logo" title="麻美吉 Mametchi">
+      <div class="brand-logo" title="麻美吉">
         <img id="headerMametchiImg" src="" alt="麻美吉" />
       </div>
       <div>
-        <h1>Tamagotchi Paradise 塔麻可吉樂園</h1>
-        <p>點圖片直接標記已收服 &amp; 官方圖鑑</p>
+        <h1>塔麻可吉樂園</h1>
+        <p>點圖片直接標記已收服 &amp; 進化路線圖鑑</p>
       </div>
     </div>
     <div class="header-actions">
@@ -848,8 +835,8 @@
       </p>
       <div class="swipe-card-wrap" id="swipeCardWrap"></div>
       <div class="swipe-controls">
-        <button class="circle-btn btn-nope" title="略過 (←)" onclick="triggerSwipe('left')">✕</button>
-        <button class="circle-btn btn-like" title="想養這隻！ (→)" onclick="triggerSwipe('right')">♥</button>
+        <button class="circle-btn btn-nope" title="略過" onclick="triggerSwipe('left')">✕</button>
+        <button class="circle-btn btn-like" title="想養這隻！" onclick="triggerSwipe('right')">♥</button>
       </div>
     </div>
   </section>
@@ -1026,191 +1013,185 @@ function buildPixelFoodSvg(foodText) {
   `;
 }
 
-function renderFoodVisualIconHtml(foodText, size = 46) {
+function renderFoodBadgeHtml(foodText) {
   const m = FOOD_META[foodText] || { wiki: '' };
   const wikiUrl = m.wiki ? imgCache[m.wiki] : '';
   const pixelSvg = buildPixelFoodSvg(foodText);
 
-  if (isValidWikiArtworkUrl(wikiUrl)) {
-    return `
-      <div class="teen-food-img-box" style="width:${size}px;height:${size}px;" title="${foodText}">
-        <img src="${wikiUrl}" alt="${foodText}" referrerpolicy="no-referrer"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;padding:5px;">${pixelSvg}</div>
-      </div>
-    `;
-  }
+  const thumbInner = isValidWikiArtworkUrl(wikiUrl)
+    ? `<img src="${wikiUrl}" alt="${foodText}" referrerpolicy="no-referrer"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+       <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;padding:2px;">${pixelSvg}</div>`
+    : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:2px;">${pixelSvg}</div>`;
+
   return `
-    <div class="teen-food-img-box" style="width:${size}px;height:${size}px;" title="${foodText}">
-      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:5px;">${pixelSvg}</div>
-    </div>
+    <span class="food-pill">
+      <span class="food-pill-thumb">${thumbInner}</span>
+      <span>${foodText}</span>
+    </span>
   `;
 }
 
-function renderFoodBadgeHtml(foodText) {
-  return `<span class="food-pill">${foodText}</span>`;
-}
-
 const SHELLS = [
-  { id: 'land', name: '粉紅陸地機 (Pink Land)', color: '#ec4899', cell: '陸地細胞（在陸地場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Land Kid (陸地兒童)', babyWiki: 'Rikukids', palette: ['#f472b6', '#fce7f3', '#db2777'] },
-  { id: 'ocean', name: '藍色海洋機 (Blue Water)', color: '#0ea5e9', cell: '海洋細胞（在海洋場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Water Kid (海洋兒童)', babyWiki: 'Mizukids', palette: ['#38bdf8', '#e0f2fe', '#0284c7'] },
-  { id: 'sky', name: '紫色天空機 (Purple Sky)', color: '#8b5cf6', cell: '天空細胞（在天空場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Sky Kid (天空兒童)', babyWiki: 'Sorakids', palette: ['#a78bfa', '#ede9fe', '#7c3aed'] },
-  { id: 'forest', name: '翡翠森林機 (Jade Forest)', color: '#10b981', cell: '森林細胞（在森林場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Forest Kid (森林兒童)', babyWiki: 'Morikids', palette: ['#34d399', '#d1fae5', '#059669'] },
-  { id: 'glacier', name: '白色冰川機 (White Glacier)', color: '#06b6d4', cell: '冰川細胞（在冰原場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Frozen Kid (冰川兒童)', babyWiki: 'Hyogakids', palette: ['#22d3ee', '#cffafe', '#0891b2'] },
-  { id: 'cosmos', name: '霓虹宇宙機 (Neon Planets)', color: '#6366f1', cell: '2026.11 新機型（Cosmic Planet / 基因與星球培育實測中）', baby: 'Cosmic Kid (宇宙兒童)', babyWiki: 'Uchukids', palette: ['#818cf8', '#e0e7ff', '#4f46e5'] }
+  { id: 'land', shortName: '粉紅陸地機', name: '粉紅陸地機', color: '#ec4899', cell: '陸地細胞（在陸地場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: '陸地兒童', babyWiki: 'Rikukids', palette: ['#f472b6', '#fce7f3', '#db2777'] },
+  { id: 'ocean', shortName: '藍色海洋機', name: '藍色海洋機', color: '#0ea5e9', cell: '海洋細胞（在海洋場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: '海洋兒童', babyWiki: 'Mizukids', palette: ['#38bdf8', '#e0f2fe', '#0284c7'] },
+  { id: 'sky', shortName: '紫色天空機', name: '紫色天空機', color: '#8b5cf6', cell: '天空細胞（在天空場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: '天空兒童', babyWiki: 'Sorakids', palette: ['#a78bfa', '#ede9fe', '#7c3aed'] },
+  { id: 'forest', shortName: '翡翠森林機', name: '翡翠森林機', color: '#10b981', cell: '森林細胞（在森林場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: '森林兒童', babyWiki: 'Morikids', palette: ['#34d399', '#d1fae5', '#059669'] },
+  { id: 'glacier', shortName: '白色冰川機', name: '白色冰川機', color: '#06b6d4', cell: '冰川細胞（在冰原場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: '冰川兒童', babyWiki: 'Hyogakids', palette: ['#22d3ee', '#cffafe', '#0891b2'] },
+  { id: 'cosmos', shortName: '霓虹宇宙機', name: '霓虹宇宙機', color: '#6366f1', cell: '宇宙星球新機型（基因與星球培育資料陸續更新中）', baby: '宇宙兒童', babyWiki: 'Uchukids', palette: ['#818cf8', '#e0e7ff', '#4f46e5'] }
 ];
 
 // Each branch: [shellId, teenName, teenWiki, teenFallbackWiki, food, adults]
 const BRANCHES = [
   // LAND
-  ['land', 'Roar Young (吼吼青年)', 'Roar Young', 'Gaaoyoung', '肉類 (大塊肉/小塊肉/牛排)', [
-    ['land_1', 'Meowtchi (喵嗚吉)', 'Meowtchi', '0'],
-    ['land_2', 'Pochitchi (布丁吉)', 'Pochitchi', '0-1'],
-    ['land_3', 'Gumax (熊麥斯)', 'Gumax', '2-5'],
-    ['land_4', 'Ratchi (拉奇吉)', 'Ratchi', '6+'],
-    ['land_5', 'Chodracotchi (角龍吉)', 'Chodracotchi', 'secret']
+  ['land', '吼吼青年', 'Roar Young', 'Gaaoyoung', '肉類 (大塊肉/小塊肉/牛排)', [
+    ['land_1', '喵嗚吉', 'Meowtchi', '0'],
+    ['land_2', '布丁吉', 'Pochitchi', '0-1'],
+    ['land_3', '熊麥斯', 'Gumax', '2-5'],
+    ['land_4', '拉奇吉', 'Ratchi', '6+'],
+    ['land_5', '角龍吉', 'Chodracotchi', 'secret']
   ]],
-  ['land', 'Toddle Young (學步青年)', 'Toddle Young', 'Techiyoung', '胡蘿蔔/蘋果/蘋果派', [
-    ['land_6', 'Mametchi (麻美吉)', 'Mametchi', '0'],
-    ['land_7', 'Mimitchi (美美吉)', 'Mimitchi', '0-1'],
-    ['land_8', 'Molmotchi (天竺鼠吉)', 'Molmotchi', '2-5'],
-    ['land_9', 'Sheeptchi (綿羊吉)', 'Sheeptchi', '6+'],
-    ['land_10', 'Chodracotchi (角龍吉·胡蘿蔔)', 'Chodracotchi', 'secret']
+  ['land', '學步青年', 'Toddle Young', 'Techiyoung', '胡蘿蔔/蘋果/蘋果派', [
+    ['land_6', '麻美吉', 'Mametchi', '0'],
+    ['land_7', '美美吉', 'Mimitchi', '0-1'],
+    ['land_8', '天竺鼠吉', 'Molmotchi', '2-5'],
+    ['land_9', '綿羊吉', 'Sheeptchi', '6+'],
+    ['land_10', '角龍吉·胡蘿蔔', 'Chodracotchi', 'secret']
   ]],
-  ['land', 'Lick Young (滑行青年)', 'Lick Young', 'Nyoloyoung', '蟲蟲/甲蟲/蟲餅乾', [
-    ['land_11', 'Leopatchi (豹紋守宮吉)', 'Leopatchi', '0'],
-    ['land_12', 'Sebiretchi (背鰭龍吉)', 'Sebiretchi', '0-1'],
-    ['land_13', 'Elizardotchi (蜥蜴吉)', 'Elizardotchi', '2-5'],
-    ['land_14', 'Heavytchi (蛇蛇吉)', 'Hebitchi', '6+'],
-    ['land_15', 'Chodracotchi (角龍吉·蟲蟲)', 'Chodracotchi', 'secret']
+  ['land', '滑行青年', 'Lick Young', 'Nyoloyoung', '蟲蟲/甲蟲/蟲餅乾', [
+    ['land_11', '豹紋守宮吉', 'Leopatchi', '0'],
+    ['land_12', '背鰭龍吉', 'Sebiretchi', '0-1'],
+    ['land_13', '蜥蜴吉', 'Elizardotchi', '2-5'],
+    ['land_14', '蛇蛇吉', 'Heavytchi', '6+'],
+    ['land_15', '角龍吉·蟲蟲', 'Chodracotchi', 'secret']
   ]],
-  ['land', 'Sprout Young (嫩芽青年)', 'Sprout Young', 'Sukusukuyoung', '無特定食物 (混合/一般)', [
-    ['land_16', 'Violetchi (花花吉)', 'Flowertchi', '0'],
-    ['land_17', 'Potsunentchi (花苞吉)', 'Potsunentchi', '0-1'],
-    ['land_18', 'Tustustchi (仙人掌吉)', 'Tastastchi', '2-5'],
-    ['land_19', 'Shigemi-san (灌木吉)', 'Shigemisan', '6+']
+  ['land', '嫩芽青年', 'Sprout Young', 'Sukusukuyoung', '無特定食物 (混合/一般)', [
+    ['land_16', '花花吉', 'Violetchi', '0'],
+    ['land_17', '花苞吉', 'Potsunentchi', '0-1'],
+    ['land_18', '仙人掌吉', 'Tustustchi', '2-5'],
+    ['land_19', '灌木吉', 'Shigemi-san', '6+']
   ]],
 
   // WATER
-  ['ocean', 'Glide Young (滑行青年)', 'Glide Young', 'Pukayoung', '海鮮/貝類/烤海鮮', [
-    ['ocean_1', 'Irukatchi (海豚吉)', 'Irukatchi', '0'],
-    ['ocean_2', 'Kametchi (海龜吉)', 'Kametchi', '0-1'],
-    ['ocean_3', 'Kujiratchi (鯨魚吉)', 'Kujiratchi', '2-5'],
-    ['ocean_4', 'Uruotchi (鯢魚吉)', 'Uruotchi', '6+'],
-    ['ocean_5', 'Mermarintchi (人魚吉)', 'Mamarintchi', 'secret']
+  ['ocean', '滑行青年', 'Glide Young', 'Pukayoung', '海鮮/貝類/烤海鮮', [
+    ['ocean_1', '海豚吉', 'Irukatchi', '0'],
+    ['ocean_2', '海龜吉', 'Kametchi', '0-1'],
+    ['ocean_3', '鯨魚吉', 'Kujiratchi', '2-5'],
+    ['ocean_4', '鯢魚吉', 'Uruotchi', '6+'],
+    ['ocean_5', '人魚吉', 'Mermarintchi', 'secret']
   ]],
-  ['ocean', 'Leap Young (跳躍青年)', 'Leap Young', 'Pyonyoung', '海藻/海藻沙拉', [
-    ['ocean_6', 'Axolopatchi (六角恐龍吉)', 'Axolopatchi', '0'],
-    ['ocean_7', 'Imoritchi (蠑螈吉)', 'Imoritchi', '0-1'],
-    ['ocean_8', 'Kawazutchi (青蛙吉)', 'Kawazutchi', '2-5'],
-    ['ocean_9', 'Beavertchi (河狸吉)', 'Beavertchi', '6+'],
-    ['ocean_10', 'Mermarintchi (人魚吉·海藻)', 'Mamarintchi', 'secret']
+  ['ocean', '跳躍青年', 'Leap Young', 'Pyonyoung', '海藻/海藻沙拉', [
+    ['ocean_6', '六角恐龍吉', 'Axolopatchi', '0'],
+    ['ocean_7', '蠑螈吉', 'Imoritchi', '0-1'],
+    ['ocean_8', '青蛙吉', 'Kawazutchi', '2-5'],
+    ['ocean_9', '河狸吉', 'Beavertchi', '6+'],
+    ['ocean_10', '人魚吉·海藻', 'Mermarintchi', 'secret']
   ]],
-  ['ocean', 'Paddle Young (划水青年)', 'Paddle Young', 'Patayoung', '蝦米/浮游生物/浮游餃', [
-    ['ocean_11', 'Tachutchi (海馬吉)', 'Tatsutchi', '0'],
-    ['ocean_12', 'Sharktchi (鯊魚吉)', 'Sharktchi', '0-1'],
-    ['ocean_13', 'Ankotchi (鮟鱇吉)', 'Ankotchi', '2-5'],
-    ['ocean_14', 'Otototchi (翻車魚吉)', 'Otototchi', '6+'],
-    ['ocean_15', 'Mermarintchi (人魚吉·浮游)', 'Mamarintchi', 'secret']
+  ['ocean', '划水青年', 'Paddle Young', 'Patayoung', '蝦米/浮游生物/浮游餃', [
+    ['ocean_11', '海馬吉', 'Tachutchi', '0'],
+    ['ocean_12', '鯊魚吉', 'Sharktchi', '0-1'],
+    ['ocean_13', '鮟鱇吉', 'Ankotchi', '2-5'],
+    ['ocean_14', '翻車魚吉', 'Otototchi', '6+'],
+    ['ocean_15', '人魚吉·浮游', 'Mermarintchi', 'secret']
   ]],
-  ['ocean', 'Float Young (漂浮青年)', 'Float Young', 'Fuwayoung', '無特定食物 (混合/一般)', [
-    ['ocean_16', 'Kuraratchi (水母吉)', 'Kuragetchi', '0'],
-    ['ocean_17', 'Mendakotchi (扁面蛸吉)', 'Mendakotchi', '0-1'],
-    ['ocean_18', 'Amefuratchi (海天使吉)', 'Amefuratchi', '2-5'],
-    ['ocean_19', 'Gusokutchi (大王具足蟲吉)', 'Gusokutchi', '6+']
+  ['ocean', '漂浮青年', 'Float Young', 'Fuwayoung', '無特定食物 (混合/一般)', [
+    ['ocean_16', '水母吉', 'Kuraratchi', '0'],
+    ['ocean_17', '扁面蛸吉', 'Mendakotchi', '0-1'],
+    ['ocean_18', '海天使吉', 'Amefuratchi', '2-5'],
+    ['ocean_19', '大王具足蟲吉', 'Gusokutchi', '6+']
   ]],
 
   // SKY
-  ['sky', 'Flap Young (振翅青年)', 'Flap Young', 'Habatayoung', '飛天雞肉/雞排', [
-    ['sky_1', 'Hohotchi (貓頭鷹吉)', 'Hohotchi', '0'],
-    ['sky_2', 'Mongatchi (飛鼠吉)', 'Mongatchi', '0-1'],
-    ['sky_3', 'Eagletchi (老鷹吉)', 'Eagletchi', '2-5'],
-    ['sky_4', 'Batchi (蝙蝠吉)', 'Batchi', '6+'],
-    ['sky_5', 'Yayacorntchi (獨角獸吉)', 'Yayacorntchi', 'secret']
+  ['sky', '振翅青年', 'Flap Young', 'Habatayoung', '飛天雞肉/雞排', [
+    ['sky_1', '貓頭鷹吉', 'Hohotchi', '0'],
+    ['sky_2', '飛鼠吉', 'Mongatchi', '0-1'],
+    ['sky_3', '老鷹吉', 'Eagletchi', '2-5'],
+    ['sky_4', '蝙蝠吉', 'Batchi', '6+'],
+    ['sky_5', '獨角獸吉', 'Yayacorntchi', 'secret']
   ]],
-  ['sky', 'Chirp Young (啾啾青年)', 'Chirp Young', 'Piyoyoung', '玉米/櫻桃/玉米片', [
-    ['sky_6', 'Peacotchi (孔雀吉)', 'Peacotchi', '0'],
-    ['sky_7', 'Batatchi (玄鳳鸚鵡吉)', 'Batatchi', '0-1'],
-    ['sky_8', 'Kuchipatchi (大嘴吉)', 'Kuchipatchi', '2-5'],
-    ['sky_9', 'Kiwitchi (奇異鳥吉)', 'Kiwitchi', '6+'],
-    ['sky_10', 'Yayacorntchi (獨角獸吉·玉米)', 'Yayacorntchi', 'secret']
+  ['sky', '啾啾青年', 'Chirp Young', 'Piyoyoung', '玉米/櫻桃/玉米片', [
+    ['sky_6', '孔雀吉', 'Peacotchi', '0'],
+    ['sky_7', '玄鳳鸚鵡吉', 'Batatchi', '0-1'],
+    ['sky_8', '大嘴吉', 'Kuchipatchi', '2-5'],
+    ['sky_9', '奇異鳥吉', 'Kiwitchi', '6+'],
+    ['sky_10', '獨角獸吉·玉米', 'Yayacorntchi', 'secret']
   ]],
-  ['sky', 'Bumble Young (嗡嗡青年)', 'Bumble Young', 'Bunbunyoung', '糖漿/蜂蜜糖漿/花朵糖', [
-    ['sky_11', 'Papillotchi (蝴蝶吉)', 'Papillotchi', '0'],
-    ['sky_12', 'Kabutotchi (獨角仙吉)', 'Kabutotchi', '0-1'],
-    ['sky_13', 'Tentotchi (瓢蟲吉)', 'Tentotchi', '2-5'],
-    ['sky_14', 'Hachitchi (蜜蜂吉)', 'Hachitchi', '6+'],
-    ['sky_15', 'Yayacorntchi (獨角獸吉·糖漿)', 'Yayacorntchi', 'secret']
+  ['sky', '嗡嗡青年', 'Bumble Young', 'Bunbunyoung', '糖漿/蜂蜜糖漿/花朵糖', [
+    ['sky_11', '蝴蝶吉', 'Papillotchi', '0'],
+    ['sky_12', '獨角仙吉', 'Kabutotchi', '0-1'],
+    ['sky_13', '瓢蟲吉', 'Tentotchi', '2-5'],
+    ['sky_14', '蜜蜂吉', 'Hachitchi', '6+'],
+    ['sky_15', '獨角獸吉·糖漿', 'Yayacorntchi', 'secret']
   ]],
-  ['sky', 'Rocky Young (硬邦邦青年)', 'Rocky Young', 'Kachiyoung', '無特定食物 (混合/一般)', [
-    ['sky_16', 'Gemtchi (寶石兔吉)', 'Gemtchi', '0'],
-    ['sky_17', 'Oretatchi (礦石吉)', 'Oretatchi', '0-1'],
-    ['sky_18', 'Ishikorotchi (石頭吉)', 'Ishikorotchi', '2-5'],
-    ['sky_19', 'Magmatchi (岩漿吉)', 'Magmatchi', '6+']
+  ['sky', '硬邦邦青年', 'Rocky Young', 'Kachiyoung', '無特定食物 (混合/一般)', [
+    ['sky_16', '寶石兔吉', 'Gemtchi', '0'],
+    ['sky_17', '礦石吉', 'Oretatchi', '0-1'],
+    ['sky_18', '石頭吉', 'Ishikorotchi', '2-5'],
+    ['sky_19', '岩漿吉', 'Magmatchi', '6+']
   ]],
 
   // FOREST
-  ['forest', 'Roar Young (森之吼吼青年)', 'Roar Young', 'Morigaaoyoung', '北京烤鴨/叉燒肉/包子', [
-    ['forest_1', 'Forest Horhotchi (森梟吉)', 'Hohotchi', '0'],
-    ['forest_2', 'Konkotchi (狐狸吉)', 'Konkotchi', '0-1'],
-    ['forest_3', 'Tigaotchi (老虎吉)', 'Taigaotchi', '2-5'],
-    ['forest_4', 'Tanoontchi (狸貓吉)', 'Tanukitchi', '6+'],
-    ['forest_5', 'Tatsutchi (森龍吉)', 'Tatsutchi', 'secret']
+  ['forest', '森之吼吼青年', 'Roar Young', 'Morigaaoyoung', '北京烤鴨/叉燒肉/包子', [
+    ['forest_1', '森梟吉', 'Forest Horhotchi', '0'],
+    ['forest_2', '狐狸吉', 'Konkotchi', '0-1'],
+    ['forest_3', '老虎吉', 'Tigaotchi', '2-5'],
+    ['forest_4', '狸貓吉', 'Tanoontchi', '6+'],
+    ['forest_5', '森龍吉', 'Tatsutchi', 'secret']
   ]],
-  ['forest', 'Toddle Young (森之學步青年)', 'Toddle Young', 'Moritechiyoung', '竹草/芝麻葉/竹葉糕', [
-    ['forest_6', 'Lessapantchi (小熊貓吉)', 'Lesserpantchi', '0'],
-    ['forest_7', 'Kanokotchi (梅花鹿吉)', 'Kanokotchi', '0-1'],
-    ['forest_8', 'Suigyutchi (水牛吉)', 'Suigyutchi', '2-5'],
-    ['forest_9', 'Panbootchi (熊貓吉)', 'Pandatchi', '6+'],
-    ['forest_10', 'Tatsutchi (森龍吉·竹草)', 'Tatsutchi', 'secret']
+  ['forest', '森之學步青年', 'Toddle Young', 'Moritechiyoung', '竹草/芝麻葉/竹葉糕', [
+    ['forest_6', '小熊貓吉', 'Lessapantchi', '0'],
+    ['forest_7', '梅花鹿吉', 'Kanokotchi', '0-1'],
+    ['forest_8', '水牛吉', 'Suigyutchi', '2-5'],
+    ['forest_9', '熊貓吉', 'Panbootchi', '6+'],
+    ['forest_10', '森龍吉·竹草', 'Tatsutchi', 'secret']
   ]],
-  ['forest', 'Chirp Young (森之啾啾青年)', 'Chirp Young', 'Moripiyoyoung', '柿子/石榴/摩摩喳喳', [
-    ['forest_11', 'Kachitchi (喜鵲吉)', 'Kasasagitchi', '0'],
-    ['forest_12', 'Tokipatchi (朱鷺吉)', 'Tokipatchi', '0-1'],
-    ['forest_13', 'Kuchipatchi (森大嘴吉)', 'Kuchipatchi', '2-5'],
-    ['forest_14', 'Sparrotchi (麻雀吉)', 'Sparrotchi', '6+'],
-    ['forest_15', 'Tatsutchi (森龍吉·柿子)', 'Tatsutchi', 'secret']
+  ['forest', '森之啾啾青年', 'Chirp Young', 'Moripiyoyoung', '柿子/石榴/摩摩喳喳', [
+    ['forest_11', '喜鵲吉', 'Kachitchi', '0'],
+    ['forest_12', '朱鷺吉', 'Tokipatchi', '0-1'],
+    ['forest_13', '森大嘴吉', 'Kuchipatchi', '2-5'],
+    ['forest_14', '麻雀吉', 'Sparrotchi', '6+'],
+    ['forest_15', '森龍吉·柿子', 'Tatsutchi', 'secret']
   ]],
-  ['forest', 'Sprout Young (森之嫩芽青年)', 'Sprout Young', 'Morisukusukuyoung', '無特定食物 (混合/一般)', [
-    ['forest_16', 'Shiitaketchi (香菇吉)', 'Shiitaketchi', '0'],
-    ['forest_17', 'Peachtchi (水蜜桃吉)', 'Peachtchi', '0-1'],
-    ['forest_18', 'Nappatchi (堅果吉)', 'Nuttchi', '2-5'],
-    ['forest_19', 'Rushraditchi (白蘿蔔吉)', 'Radishtchi', '6+']
+  ['forest', '森之嫩芽青年', 'Sprout Young', 'Morisukusukuyoung', '無特定食物 (混合/一般)', [
+    ['forest_16', '香菇吉', 'Shiitaketchi', '0'],
+    ['forest_17', '水蜜桃吉', 'Peachtchi', '0-1'],
+    ['forest_18', '堅果吉', 'Nappatchi', '2-5'],
+    ['forest_19', '白蘿蔔吉', 'Rushraditchi', '6+']
   ]],
 
   // GLACIER
-  ['glacier', 'Roar Young (冰原吼吼青年)', 'Roar Young', 'Hyogayoung', '冷凍肉/罐頭肉/燉牛肉', [
-    ['glacier_1', 'Okojotchi (白貂吉)', 'Shirokumatchi', '0'],
-    ['glacier_2', 'Wolftchi (冰原狼吉)', 'Wolftchi', '0-1'],
-    ['glacier_3', 'Polakumatchi (紫熊吉)', 'Polakumatchi', '2-5'],
-    ['glacier_4', 'Azaratchi (冰原海豹吉)', 'Azarashitchi', '6+'],
-    ['glacier_5', 'Hobohorntchi (獨角鯨吉)', 'Phoenixtchi', 'secret']
+  ['glacier', '冰原吼吼青年', 'Roar Young', 'Hyogayoung', '冷凍肉/罐頭肉/燉牛肉', [
+    ['glacier_1', '白貂吉', 'Okojotchi', '0'],
+    ['glacier_2', '冰原狼吉', 'Wolftchi', '0-1'],
+    ['glacier_3', '紫熊吉', 'Polakumatchi', '2-5'],
+    ['glacier_4', '冰原海豹吉', 'Azaratchi', '6+'],
+    ['glacier_5', '獨角鯨吉', 'Hobohorntchi', 'secret']
   ]],
-  ['glacier', 'Glide Young (冰原滑行青年)', 'Glide Young', 'Aurorayoung', '鮭魚卵/北方海鮮/布林餅', [
-    ['glacier_6', 'Icy Irukatchi (冰海豚吉)', 'Irukatchi', '0'],
-    ['glacier_7', 'Ginjirotchi (銀吉)', 'Ginjirotchi', '0-1'],
-    ['glacier_8', 'Rakkotchi (水獺吉)', 'Rakkotchi', '2-5'],
-    ['glacier_9', 'Hoppentchi (企鵝吉)', 'Penguintchi', '6+'],
-    ['glacier_10', 'Hobohorntchi (獨角鯨吉·海鮮)', 'Phoenixtchi', 'secret']
+  ['glacier', '冰原滑行青年', 'Glide Young', 'Aurorayoung', '鮭魚卵/北方海鮮/布林餅', [
+    ['glacier_6', '冰海豚吉', 'Icy Irukatchi', '0'],
+    ['glacier_7', '銀吉', 'Ginjirotchi', '0-1'],
+    ['glacier_8', '水獺吉', 'Rakkotchi', '2-5'],
+    ['glacier_9', '企鵝吉', 'Hoppentchi', '6+'],
+    ['glacier_10', '獨角鯨吉·海鮮', 'Hobohorntchi', 'secret']
   ]],
-  ['glacier', 'Toddle Young (冰原學步青年)', 'Toddle Young', 'Hyogatoddle', '紅莓/甜菜/羅宋湯/莓果茶', [
-    ['glacier_11', 'Lemmingtchi (旅鼠吉)', 'Mametchi', '0'],
-    ['glacier_12', 'Moosetchi (駝鹿吉)', 'Tonakaitchi', '0-1'],
-    ['glacier_13', 'Raichotchi (雷鳥吉)', 'Raichotchi', '2-5'],
-    ['glacier_14', 'Yukiusatchi (雪兔吉)', 'Yukiusatchi', '6+'],
-    ['glacier_15', 'Hobohorntchi (獨角鯨吉·莓果)', 'Phoenixtchi', 'secret']
+  ['glacier', '冰原學步青年', 'Toddle Young', 'Hyogatoddle', '紅莓/甜菜/羅宋湯/莓果茶', [
+    ['glacier_11', '旅鼠吉', 'Lemmingtchi', '0'],
+    ['glacier_12', '駝鹿吉', 'Moosetchi', '0-1'],
+    ['glacier_13', '雷鳥吉', 'Raichotchi', '2-5'],
+    ['glacier_14', '雪兔吉', 'Yukiusatchi', '6+'],
+    ['glacier_15', '獨角鯨吉·莓果', 'Hobohorntchi', 'secret']
   ]],
-  ['glacier', 'Float Young (冰原漂浮青年)', 'Float Young', 'Hyogafloat', '無特定食物 (混合/一般)', [
-    ['glacier_16', 'Nerinetchi (粉晶吉)', 'Nerinetchi', '0'],
-    ['glacier_17', 'Dangouotchi (紅丸吉)', 'Dangouotchi', '0-1'],
-    ['glacier_18', 'Yaytytchi (霜怪吉)', 'Yetitchi', '2-5'],
-    ['glacier_19', 'Yukiraratchi (雪花吉)', 'Yukiraratchi', '6+']
+  ['glacier', '冰原漂浮青年', 'Float Young', 'Hyogafloat', '無特定食物 (混合/一般)', [
+    ['glacier_16', '粉晶吉', 'Nerinetchi', '0'],
+    ['glacier_17', '紅丸吉', 'Dangouotchi', '0-1'],
+    ['glacier_18', '霜怪吉', 'Yaytytchi', '2-5'],
+    ['glacier_19', '雪花吉', 'Yukiraratchi', '6+']
   ]],
 
   // COSMOS
-  ['cosmos', 'Cosmic Young A (星系培育中)', 'Hoshiyoung', 'Hoshiyoung', '星塵特調/基因培育食物', [
-    ['cosmos_1', 'Cosmitchi (宇宙吉)', 'Hoshiusatchi', '0'],
-    ['cosmos_2', 'Zatchi (薩吉·基因培育)', 'Uchujintchi', 'secret']
+  ['cosmos', '星系青年', 'Hoshiyoung', 'Hoshiyoung', '星塵特調/基因培育食物', [
+    ['cosmos_1', '宇宙吉', 'Cosmitchi', '0'],
+    ['cosmos_2', '薩吉', 'Zatchi', 'secret']
   ]]
 ];
 
@@ -1224,6 +1205,7 @@ BRANCHES.forEach(([shellId, teenName, teenWiki, teenFallbackWiki, food, adults])
       wikiName,
       shellId,
       shellName: shell.name,
+      shortShellName: shell.shortName,
       shellColor: shell.color,
       palette: shell.palette,
       cell: shell.cell,
@@ -1239,14 +1221,15 @@ BRANCHES.forEach(([shellId, teenName, teenWiki, teenFallbackWiki, food, adults])
 
 ALL_CHARACTERS.push({
   id: 'giant_baby',
-  name: 'Bbmarutchi (巨型 Baby 停止生長)',
+  name: '巨型幼年期 (停止生長)',
   wikiName: 'Babymarutchi',
   shellId: 'land',
   shellName: '全機型共通特殊進化',
+  shortShellName: '特殊分岐',
   shellColor: '#f59e0b',
   palette: ['#facc15', '#fef9c3', '#eab308'],
-  cell: 'Baby 期未在 4 小時內集滿 4 個相同環境細胞，或錯過進化提示',
-  baby: 'Babymarutchi',
+  cell: '幼年期未在 4 小時內集滿 4 個相同環境細胞，或錯過進化提示',
+  baby: '幼年期',
   teenName: '直接定型（可快速累積星球等級，但無法繁殖）',
   teenWiki: 'Babymarutchi',
   teenFallbackWiki: 'Babymarutchi',
@@ -1255,8 +1238,8 @@ ALL_CHARACTERS.push({
 });
 
 // ==================== 2. STATE & LOCALSTORAGE ====================
-const STORAGE_KEY = 'tama_paradise_state_v4';
-const IMG_CACHE_KEY = 'tama_img_cache_v8';
+const STORAGE_KEY = 'tama_paradise_state_v5';
+const IMG_CACHE_KEY = 'tama_img_cache_v9';
 
 let state = {
   owned: [],
@@ -1396,9 +1379,9 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
 }
 
 function refreshOfficialImages() {
-  showToast('正在從官方 Wiki 重新抓取麻美吉、青年期與角色正版圖...');
+  showToast('正在重新抓取角色與食物圖片...');
   fetchWikiImagesBatch(true).then(() => {
-    showToast('官方圖庫已更新完成！');
+    showToast('圖庫已更新完成！');
   });
 }
 
@@ -1422,13 +1405,13 @@ function buildCleanDeviceSvg(palette = ['#f472b6', '#fce7f3', '#db2777']) {
 
 function getArtworkByChar(char) {
   if (state.customImages[char.id]) {
-    return { url: state.customImages[char.id], source: '我的實拍', type: 'custom' };
+    return { url: state.customImages[char.id] };
   }
   const wikiUrl = resolveWikiUrl(char.wikiName);
   if (wikiUrl) {
-    return { url: wikiUrl, source: '官方正版', type: 'wiki' };
+    return { url: wikiUrl };
   }
-  return { url: '', source: '電子機', type: 'illus', svg: buildCleanDeviceSvg(char.palette) };
+  return { url: '', svg: buildCleanDeviceSvg(char.palette) };
 }
 
 function onClickImageMarkOwned(event, charId) {
@@ -1442,7 +1425,6 @@ function onClickImageMarkOwned(event, charId) {
 function renderAvatarHtml(char, size = 72) {
   const palette = char.palette || ['#f472b6', '#fce7f3', '#db2777'];
   const info = getArtworkByChar(char);
-  const badgeCls = info.type === 'custom' ? 'custom' : (info.type === 'illus' ? 'illus' : '');
   const fallbackShell = buildCleanDeviceSvg(palette);
 
   const inner = info.url
@@ -1454,7 +1436,6 @@ function renderAvatarHtml(char, size = 72) {
   return `
     <div class="tama-avatar" style="width:${size}px;height:${size}px;" title="點擊切換已收服" onclick="onClickImageMarkOwned(event, '${char.id}')">
       ${inner}
-      <span class="src-badge ${badgeCls}">${info.source}</span>
     </div>
   `;
 }
@@ -1596,20 +1577,20 @@ function renderFullEvolutionChart() {
 
   leftCol.innerHTML = `
     <div class="hub-center-egg">
-      <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">TAMAGOTCHI PARADISE</div>
+      <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">塔麻可吉樂園</div>
       <div style="width:52px;height:52px;margin:0 auto;">${renderStageDeviceHtml('Babymarutchi', '', ['#f472b6', '#ffffff', '#a855f7'], 52)}</div>
-      <div style="font-weight:900;font-size:14px;margin-top:4px;">Babymarutchi (蛋/幼年期)</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:2px;">每 15 分鐘 1 顆環境細胞，集滿 4 顆進化為 Kid</div>
+      <div style="font-weight:900;font-size:14px;margin-top:4px;">幼年期起點</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">每 15 分鐘 1 顆環境細胞，集滿 4 顆進化</div>
     </div>
 
-    <div class="hub-step-arrow">分流各環境 Kid</div>
+    <div class="hub-step-arrow">分流各環境兒童期</div>
 
     <div class="hub-baby-grid">
       ${SHELLS.slice(0, 4).map(s => `
         <div class="hub-baby-chip" onclick="uiState.overviewShell='${s.id}';renderOverviewTabs();renderOverview();">
           <div style="width:42px;height:42px;margin:0 auto;">${renderStageDeviceHtml(s.babyWiki, '', s.palette, 42)}</div>
           <div style="font-size:11px;font-weight:800;margin-top:3px;">${s.baby}</div>
-          <div style="font-size:10px;color:${s.color};font-weight:700;">${s.name.split(' ')[0]}</div>
+          <div style="font-size:10px;color:${s.color};font-weight:700;">${s.shortName}</div>
         </div>
       `).join('')}
     </div>
@@ -1620,7 +1601,7 @@ function renderFullEvolutionChart() {
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
         <div style="width:36px;height:36px;">${renderStageDeviceHtml('Babymarutchi', '', ['#fde047', '#fffbeb', '#f59e0b'], 36)}</div>
         <div style="text-align:left;">
-          <div style="font-size:12px;font-weight:900;">Bbmarutchi ${giantOwned ? '✓' : ''}</div>
+          <div style="font-size:12px;font-weight:900;">巨型幼年期 ${giantOwned ? '✓' : ''}</div>
           <div style="font-size:10px;color:#92400e;">停止生長分支</div>
         </div>
       </div>
@@ -1632,12 +1613,9 @@ function renderFullEvolutionChart() {
     return `
       <div class="matrix-branch-card" style="border-top:3px solid ${shell.color};">
         <div class="matrix-branch-top">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            ${renderFoodVisualIconHtml(food, 36)}
-            <div style="min-width:0;">
-              <div style="font-size:11px;font-weight:900;color:${shell.color};">${shell.name.split(' ')[0]} · ${teenName}</div>
-              ${renderFoodBadgeHtml(food)}
-            </div>
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+            <div style="font-size:11px;font-weight:900;color:${shell.color};">${shell.shortName} · ${teenName}</div>
+            ${renderFoodBadgeHtml(food)}
           </div>
         </div>
         <div class="matrix-adults-strip">
@@ -1652,7 +1630,7 @@ function renderFullEvolutionChart() {
               <div class="mini-tree-node ${isOwned ? 'owned' : ''}" onclick="openDetailModal('${c.id}')" title="${c.name}（${formatCareLabel(c.care)}）">
                 <span class="mini-cond">${c.care === 'secret' ? '通訊' : c.care}</span>
                 ${sprite}
-                <span class="mini-name">${c.name.split(' ')[0]}</span>
+                <span class="mini-name">${c.name}</span>
               </div>
             `;
           }).join('')}
@@ -1716,9 +1694,8 @@ function renderOverview() {
             ${shellBranches.map(([, teenName, teenWiki, teenFallbackWiki, food, adults]) => `
               <div class="branch-row">
                 <div class="teen-box">
-                  ${renderFoodVisualIconHtml(food, 52)}
-                  <div style="margin:3px 0;">${renderStageDeviceHtml(teenWiki, teenFallbackWiki, shell.palette, 48)}</div>
-                  <div style="font-weight:800;font-size:12px;margin-top:2px;">${teenName}</div>
+                  <div>${renderStageDeviceHtml(teenWiki, teenFallbackWiki, shell.palette, 50)}</div>
+                  <div style="font-weight:800;font-size:12.5px;margin-top:4px;">${teenName}</div>
                   ${renderFoodBadgeHtml(food)}
                 </div>
                 <div class="adults-grid">
@@ -1985,7 +1962,7 @@ function getCareDiagnosis(care, item) {
     return { cls: 'diag-ok', text: `已累積 ${m} 失誤，符合 6+ 失誤條件！` };
   }
   if (care === 'secret') return { cls: 'diag-wait', text: '記得在青年期與「其他 2 種顏色機台」進行通訊！' };
-  return { cls: 'diag-wait', text: 'Baby 期未集滿 4 個相同環境細胞或錯過提示' };
+  return { cls: 'diag-wait', text: '幼年期未集滿 4 個相同環境細胞或錯過提示' };
 }
 
 function renderTracker() {
@@ -2023,10 +2000,7 @@ function renderTracker() {
 
         <div class="step-box">
           <div><b>1. 環境細胞：</b>${c.cell}</div>
-          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-            ${renderFoodVisualIconHtml(c.food, 36)}
-            <div><b>2. 兒童餵食：</b>${renderFoodBadgeHtml(c.food)}（進化為 ${c.teenName}）</div>
-          </div>
+          <div style="margin-top:4px;"><b>2. 兒童餵食：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
           <div style="margin-top:4px;"><b>3. 青年條件：</b>${formatCareLabel(c.care)}</div>
         </div>
 
@@ -2126,7 +2100,7 @@ function renderDex() {
         <button style="position:absolute;top:8px;left:8px;border:none;background:none;font-size:16px;cursor:pointer;color:#f59e0b;"
           title="許願星置頂" onclick="toggleWish('${c.id}')">${isWish ? '★' : '☆'}</button>
         ${hasNote ? '<span style="position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;color:#6b21a8;" title="有私人筆記">筆記</span>' : ''}
-        <div style="font-size:11px;color:var(--muted);">${c.shellName.split(' ')[0]}</div>
+        <div style="font-size:11px;color:var(--muted);">${c.shortShellName}</div>
         ${renderAvatarHtml(c, 72)}
         <div style="font-weight:800;font-size:13px;">${c.name}</div>
         ${renderFoodBadgeHtml(c.food)}
@@ -2161,8 +2135,7 @@ function openDetailModal(charId) {
       ${renderAvatarHtml(c, 88)}
       <div>
         <h2 style="margin:0;font-size:19px;">${c.name}</h2>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px;">圖鑑索引名：${c.wikiName}</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:2px;">（點上方圖片可切換已收服）</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">點上方圖片可直接切換已收服</div>
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
           <button class="btn ${isOwned ? 'btn-green' : ''}" onclick="toggleOwned('${c.id}');openDetailModal('${c.id}')">
             ${isOwned ? '✓ 已收服' : '＋ 標記已收服'}
@@ -2177,10 +2150,7 @@ function openDetailModal(charId) {
     <div class="step-box" style="margin-bottom:12px;">
       <div style="font-weight:800;margin-bottom:4px;">完整三階段進化路線</div>
       <div><b>第 1 步（環境細胞）：</b>${c.cell} ➔ <b>${c.baby}</b></div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-        ${renderFoodVisualIconHtml(c.food, 36)}
-        <div><b>第 2 步（兒童餵食）：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
-      </div>
+      <div style="margin-top:4px;"><b>第 2 步（兒童餵食）：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
       <div style="margin-top:4px;"><b>第 3 步（青年照料）：</b><span style="color:#be185d;font-weight:800;">${formatCareLabel(c.care)}</span> ➔ <b>${c.name}</b></div>
     </div>
 
@@ -2189,7 +2159,7 @@ function openDetailModal(charId) {
         加入培育清單追蹤
       </button>
       <button class="btn" onclick="locateInOverview('${c.id}')">在總覽圖定位</button>
-      <a class="btn" href="${wikiSearchUrl}" target="_blank" rel="noopener" style="text-decoration:none;">開啟 Wiki 條目</a>
+      <a class="btn" href="${wikiSearchUrl}" target="_blank" rel="noopener" style="text-decoration:none;">開啟參考資料頁</a>
     </div>
 
     <div style="border-top:1px dashed var(--border);padding-top:12px;margin-bottom:12px;">
@@ -2277,7 +2247,7 @@ function openDevicesModal() {
   const cnt = state.myDevices.length;
   const hint = document.getElementById('deviceUnlockHint');
   hint.innerHTML = cnt >= 3
-    ? `你目前勾選了 <b>${cnt} 款</b>機型（已達 3 種顏色），可自行透過跨機通訊解鎖各機型隱藏角色（需注意不可從 Sprout / Float 青年進化）！`
+    ? `你目前勾選了 <b>${cnt} 款</b>機型（已達 3 種顏色），可自行透過跨機通訊解鎖各機型隱藏角色（需注意不可從嫩芽或漂浮青年進化）！`
     : `你目前勾選了 <b>${cnt} 款</b>機型。隱藏角色需要「青年期與其他 2 種不同顏色機台連線（共 3 色）」，若要解鎖記得找朋友連線喔！`;
 
   document.getElementById('devicesModal').classList.add('open');
@@ -2304,7 +2274,7 @@ function closeDevicesModal() { document.getElementById('devicesModal').classList
 // ==================== 12. TRANSFER CODE & JSON BACKUP ====================
 function generateTransferCode() {
   const payload = {
-    v: 4,
+    v: 5,
     o: state.owned,
     w: state.wishlist,
     n: state.notes,
@@ -2348,7 +2318,7 @@ function downloadJsonBackup() {
 }
 
 function applyImportedPayload(data) {
-  if (data.v === 4 || data.v === 3 || Array.isArray(data.o)) {
+  if (data.v >= 3 || Array.isArray(data.o)) {
     state.owned = data.o || [];
     state.wishlist = data.w || [];
     state.notes = data.n || {};
