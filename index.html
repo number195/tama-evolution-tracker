@@ -1066,7 +1066,7 @@ const BRANCHES = [
     ['land_15', '角龍吉·蟲蟲', 'Chodracotchi', 'secret']
   ]],
   ['land', '嫩芽青年', 'Sprout Young', 'Sukusukuyoung', '無特定食物 (混合/一般)', [
-    ['land_16', '花花吉', 'Violetchi', '0'],
+    ['land_16', '花花吉', 'Flowertchi', '0'],
     ['land_17', '花苞吉', 'Potsunentchi', '0-1'],
     ['land_18', '仙人掌吉', 'Tustustchi', '2-5'],
     ['land_19', '灌木吉', 'Shigemi-san', '6+']
@@ -1101,9 +1101,9 @@ const BRANCHES = [
     ['ocean_19', '大王具足蟲吉', 'Gusokutchi', '6+']
   ]],
 
-  // SKY
+  // SKY (修正貓頭鷹吉為 Horhotchi、奇異鳥吉為 Kiwitchi (2025))
   ['sky', '振翅青年', 'Flap Young', 'Habatayoung', '飛天雞肉/雞排', [
-    ['sky_1', '貓頭鷹吉', 'Hohotchi', '0'],
+    ['sky_1', '貓頭鷹吉', 'Horhotchi', '0'],
     ['sky_2', '飛鼠吉', 'Mongatchi', '0-1'],
     ['sky_3', '老鷹吉', 'Eagletchi', '2-5'],
     ['sky_4', '蝙蝠吉', 'Batchi', '6+'],
@@ -1113,7 +1113,7 @@ const BRANCHES = [
     ['sky_6', '孔雀吉', 'Peacotchi', '0'],
     ['sky_7', '玄鳳鸚鵡吉', 'Batatchi', '0-1'],
     ['sky_8', '大嘴吉', 'Kuchipatchi', '2-5'],
-    ['sky_9', '奇異鳥吉', 'Kiwitchi', '6+'],
+    ['sky_9', '奇異鳥吉', 'Kiwitchi (2025)', '6+'],
     ['sky_10', '獨角獸吉·玉米', 'Yayacorntchi', 'secret']
   ]],
   ['sky', '嗡嗡青年', 'Bumble Young', 'Bunbunyoung', '糖漿/蜂蜜糖漿/花朵糖', [
@@ -1239,7 +1239,7 @@ ALL_CHARACTERS.push({
 
 // ==================== 2. STATE & LOCALSTORAGE ====================
 const STORAGE_KEY = 'tama_paradise_state_v5';
-const IMG_CACHE_KEY = 'tama_img_cache_v9';
+const IMG_CACHE_KEY = 'tama_img_cache_v10';
 
 let state = {
   owned: [],
@@ -1331,6 +1331,8 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
   const foodTitles = Object.values(FOOD_META).map(f => f.wiki).filter(Boolean);
   const allTitles = [
     'Mametchi',
+    'Horhotchi',
+    'Kiwitchi (2025)',
     ...ALL_CHARACTERS.map(c => c.wikiName),
     ...ALL_CHARACTERS.map(c => c.teenWiki),
     ...ALL_CHARACTERS.map(c => c.teenFallbackWiki),
@@ -1385,7 +1387,6 @@ function refreshOfficialImages() {
   });
 }
 
-// Clean egg/device shell with NO dots on top and NO lines inside screen
 function buildCleanDeviceSvg(palette = ['#f472b6', '#fce7f3', '#db2777']) {
   const shellMain = palette[0] || '#f472b6';
   const screenBg = palette[1] || '#fdf2f8';
