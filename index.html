@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Tamagotchi Paradise 塔麻可吉樂園｜全景進化樹狀圖 &amp; 培育圖鑑</title>
+<title>Tamagotchi Paradise 塔麻可吉樂園｜電子機簡化圖鑑 &amp; 進化培育指南</title>
 <style>
   :root {
     --bg: #fdf8ff;
@@ -174,7 +174,7 @@
   }
   .toggle-chip.active { background: var(--accent-soft); border-color: var(--accent); color: #be185d; }
 
-  /* Avatar / Pixel Sprite Frame */
+  /* Simplified Tama-Device Avatar Frame */
   .tama-avatar {
     position: relative;
     width: 76px;
@@ -197,13 +197,12 @@
     transition: transform 0.2s, filter 0.2s;
   }
   .tama-avatar:hover img { transform: scale(1.08); }
-  .tama-sprite-wrap {
+  .tama-device-wrap {
     width: 86%;
     height: 86%;
     display: flex;
     align-items: center;
     justify-content: center;
-    image-rendering: pixelated;
   }
   .src-badge {
     position: absolute;
@@ -221,24 +220,37 @@
   .src-badge.custom { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
   .src-badge.illus { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
 
-  /* Food Badge with Pixel/Vector Icon + Emoji */
+  /* Official Food Artwork Above Teen Label */
+  .teen-food-img-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: #fffbeb;
+    border: 1.5px solid #fde68a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
+  }
+  .teen-food-img-box img {
+    width: 86%;
+    height: 86%;
+    object-fit: contain;
+  }
   .food-pill {
-    margin-top: 5px;
+    margin-top: 4px;
     font-size: 11px;
     font-weight: 800;
     background: var(--amber-soft);
     color: #92400e;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     border: 1px solid #fcd34d;
-  }
-  .food-pill svg {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
   }
 
   /* OVERVIEW TREE */
@@ -255,7 +267,7 @@
   }
   .shell-tab.active { color: #fff; border-color: transparent; }
 
-  /* TOP + LEFT FULL EVOLUTION TREE MAP (LIKE INITIAL REFERENCE CHART) */
+  /* TOP + LEFT FULL EVOLUTION TREE MAP */
   .full-chart-panel {
     background: linear-gradient(180deg, #fffbfe 0%, #f7f2ff 100%);
     border: 2px solid #e4d4f7;
@@ -459,8 +471,8 @@
     box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
   }
   .overview-wrapper.grayscale-mode .node-card:not(.owned) .tama-avatar img,
-  .overview-wrapper.grayscale-mode .node-card:not(.owned) .tama-sprite-wrap,
-  .full-chart-panel.grayscale-mode .mini-tree-node:not(.owned) .tama-sprite-wrap {
+  .overview-wrapper.grayscale-mode .node-card:not(.owned) .tama-device-wrap,
+  .full-chart-panel.grayscale-mode .mini-tree-node:not(.owned) .tama-device-wrap {
     filter: grayscale(100%) opacity(0.45);
   }
   .node-card.dimmed { opacity: 0.22; transform: scale(0.97); }
@@ -711,7 +723,7 @@
       </div>
       <div>
         <h1>Tamagotchi Paradise 塔麻可吉樂園</h1>
-        <p>全景進化樹狀圖 &amp; 塔麻可吉圖素培育圖鑑</p>
+        <p>全景進化樹狀圖 &amp; 電子機簡化攻略圖鑑</p>
       </div>
     </div>
     <div class="header-actions">
@@ -741,7 +753,7 @@
       <div class="full-chart-header">
         <div>
           <strong style="font-size:16px;">🌳 全部圖鑑進化全景樹狀圖</strong>
-          <span style="font-size:12px;color:var(--muted);margin-left:8px;">左側為蛋/細胞起點與各 Baby 分流，右側為各餵食路線與青年/成年進化樹（點擊角色可看攻略或標記收服）</span>
+          <span style="font-size:12px;color:var(--muted);margin-left:8px;">左側為蛋/細胞起點與各 Baby 分流，右側為各餵食路線與青年/成年進化樹</span>
         </div>
         <button class="btn" id="toggleFullChartBtn" onclick="toggleFullChart()">展開/收合全景樹狀圖</button>
       </div>
@@ -905,62 +917,86 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ==================== 1. SHELLS, FOODS & OFFICIAL WIKI DATABASE ====================
+// ==================== 1. SHELLS, OFFICIAL FOODS & WIKI DATABASE ====================
 const FOOD_META = {
-  '餵肉！': { emoji: '🥩', body: '#e11d48', accent: '#fda4af', kind: 'meat' },
-  '餵胡蘿蔔！': { emoji: '🥕', body: '#f97316', accent: '#4ade80', kind: 'carrot' },
-  '餵甲蟲！': { emoji: '🪲', body: '#15803d', accent: '#bef264', kind: 'bug' },
-  '無特定食物': { emoji: '🍃', body: '#10b981', accent: '#a7f3d0', kind: 'none' },
-  '餵海鮮！': { emoji: '🦐', body: '#fb7185', accent: '#ffe4e6', kind: 'seafood' },
-  '餵海藻！': { emoji: '🌿', body: '#0d9488', accent: '#5eead4', kind: 'kelp' },
-  '餵浮游生物！': { emoji: '🦠', body: '#0284c7', accent: '#bae6fd', kind: 'plankton' },
-  '餵雞肉！': { emoji: '🍗', body: '#d97706', accent: '#fef08a', kind: 'chicken' },
-  '餵玉米！': { emoji: '🌽', body: '#eab308', accent: '#86efac', kind: 'corn' },
-  '餵糖漿！': { emoji: '🍯', body: '#f59e0b', accent: '#fde68a', kind: 'syrup' },
-  '餵森林肉！': { emoji: '🍖', body: '#b91c1c', accent: '#fecaca', kind: 'meat' },
-  '餵野果！': { emoji: '🍓', body: '#e11d48', accent: '#86efac', kind: 'berry' },
-  '餵竹筍！': { emoji: '🎋', body: '#16a34a', accent: '#dcfce7', kind: 'sprout' },
-  '餵冰魚！': { emoji: '🐟', body: '#06b6d4', accent: '#cffafe', kind: 'fish' },
-  '餵雪莓！': { emoji: '🫐', body: '#3b82f6', accent: '#dbeafe', kind: 'berry' },
-  '餵椰子！': { emoji: '🥥', body: '#78350f', accent: '#ffffff', kind: 'coconut' },
-  '餵芒果！': { emoji: '🥭', body: '#fb923c', accent: '#fde047', kind: 'mango' },
-  '餵星塵糖！': { emoji: '🍬', body: '#a855f7', accent: '#f5d0fe', kind: 'candy' },
-  '餵月亮餅！': { emoji: '🥮', body: '#ca8a04', accent: '#fef9c3', kind: 'cake' }
+  '餵肉！': { emoji: '🥩', wiki: 'Meat', kind: 'meat', col: '#e11d48' },
+  '餵胡蘿蔔！': { emoji: '🥕', wiki: 'Carrot', kind: 'carrot', col: '#f97316' },
+  '餵甲蟲！': { emoji: '🪲', wiki: 'Beetle', kind: 'bug', col: '#16a34a' },
+  '無特定食物': { emoji: '🍃', wiki: '', kind: 'none', col: '#10b981' },
+  '餵海鮮！': { emoji: '🦐', wiki: 'Seafood', kind: 'seafood', col: '#0284c7' },
+  '餵海藻！': { emoji: '🌿', wiki: 'Seaweed', kind: 'kelp', col: '#0d9488' },
+  '餵浮游生物！': { emoji: '🦠', wiki: 'Plankton', kind: 'plankton', col: '#2563eb' },
+  '餵雞肉！': { emoji: '🍗', wiki: 'Chicken', kind: 'chicken', col: '#d97706' },
+  '餵玉米！': { emoji: '🌽', wiki: 'Corn', kind: 'corn', col: '#eab308' },
+  '餵糖漿！': { emoji: '🍯', wiki: 'Syrup', kind: 'syrup', col: '#f59e0b' },
+  '餵森林肉！': { emoji: '🍖', wiki: 'Meat', kind: 'meat', col: '#b91c1c' },
+  '餵野果！': { emoji: '🍓', wiki: 'Berry', kind: 'berry', col: '#e11d48' },
+  '餵竹筍！': { emoji: '🎋', wiki: 'Bamboo', kind: 'sprout', col: '#15803d' },
+  '餵冰魚！': { emoji: '🐟', wiki: 'Fish', kind: 'fish', col: '#06b6d4' },
+  '餵雪莓！': { emoji: '🫐', wiki: 'Berry', kind: 'berry', col: '#3b82f6' },
+  '餵椰子！': { emoji: '🥥', wiki: 'Coconut', kind: 'coconut', col: '#78350f' },
+  '餵芒果！': { emoji: '🥭', wiki: 'Mango', kind: 'mango', col: '#fb923c' },
+  '餵星塵糖！': { emoji: '🍬', wiki: 'Candy', kind: 'candy', col: '#a855f7' },
+  '餵月亮餅！': { emoji: '🥮', wiki: 'Cake', kind: 'cake', col: '#ca8a04' }
 };
 
-function renderFoodBadgeHtml(foodText) {
-  const m = FOOD_META[foodText] || { emoji: '🍽️', body: '#ec4899', accent: '#fce7f3', kind: 'none' };
-  let iconSvg = `<circle cx="12" cy="12" r="8" fill="${m.body}"/>`;
+function renderFoodVisualIconHtml(foodText, size = 44) {
+  const m = FOOD_META[foodText] || { emoji: '🍽️', wiki: '', kind: 'none', col: '#ec4899' };
+  const wikiUrl = m.wiki ? imgCache[m.wiki] : '';
+
+  let fallbackArt = `<circle cx="16" cy="17" r="9" fill="${m.col}22" stroke="${m.col}" stroke-width="2.2"/><text x="16" y="21" text-anchor="middle" font-size="13">${m.emoji}</text>`;
   if (m.kind === 'meat' || m.kind === 'chicken') {
-    iconSvg = `<rect x="4" y="7" width="13" height="10" rx="5" fill="${m.body}"/><circle cx="18" cy="10" r="3" fill="${m.accent}"/><circle cx="18" cy="14" r="3" fill="${m.accent}"/>`;
+    fallbackArt = `
+      <rect x="6" y="10" width="16" height="12" rx="6" fill="${m.col}"/>
+      <circle cx="9.5" cy="14" r="2" fill="#fff" opacity="0.7"/>
+      <circle cx="23" cy="13" r="3.2" fill="#fef3c7" stroke="${m.col}" stroke-width="1.5"/>
+      <circle cx="23" cy="19" r="3.2" fill="#fef3c7" stroke="${m.col}" stroke-width="1.5"/>
+    `;
   } else if (m.kind === 'carrot') {
-    iconSvg = `<polygon points="5,19 18,7 16,19" fill="${m.body}"/><path d="M16 8 L21 4 M17 9 L22 9" stroke="${m.accent}" stroke-width="2.2" stroke-linecap="round"/>`;
+    fallbackArt = `
+      <polygon points="7,25 23,10 21,25" fill="${m.col}"/>
+      <path d="M22 11 L28 6 M23 12 L29 12 M21 10 L24 5" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
+    `;
   } else if (m.kind === 'corn') {
-    iconSvg = `<ellipse cx="12" cy="12" rx="5" ry="8" fill="${m.body}"/><path d="M7 14 C5 18, 9 20, 12 19 C15 20, 19 18, 17 14" fill="${m.accent}"/>`;
-  } else if (m.kind === 'syrup' || m.kind === 'candy') {
-    iconSvg = `<rect x="6" y="7" width="12" height="11" rx="4" fill="${m.body}"/><path d="M8 7 L16 7" stroke="${m.accent}" stroke-width="3" stroke-linecap="round"/>`;
-  } else {
-    iconSvg = `<circle cx="12" cy="13" r="7.5" fill="${m.body}"/><circle cx="15" cy="9" r="3" fill="${m.accent}"/>`;
+    fallbackArt = `
+      <ellipse cx="16" cy="16" rx="6" ry="9" fill="${m.col}"/>
+      <path d="M10 19 C7 24, 12 27, 16 25 C20 27, 25 24, 22 19" fill="#4ade80"/>
+    `;
+  }
+
+  const svgHtml = `<svg viewBox="0 0 32 32" width="84%" height="84%">${fallbackArt}</svg>`;
+
+  if (isValidWikiArtworkUrl(wikiUrl)) {
+    return `
+      <div class="teen-food-img-box" style="width:${size}px;height:${size}px;">
+        <img src="${wikiUrl}" alt="${foodText}" referrerpolicy="no-referrer"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${svgHtml}</div>
+      </div>
+    `;
   }
   return `
-    <span class="food-pill">
-      <svg viewBox="0 0 24 24">${iconSvg}</svg>
-      <span>${m.emoji} ${foodText}</span>
-    </span>
+    <div class="teen-food-img-box" style="width:${size}px;height:${size}px;">
+      ${svgHtml}
+    </div>
   `;
 }
 
+function renderFoodBadgeHtml(foodText) {
+  const m = FOOD_META[foodText] || { emoji: '🍽️' };
+  return `<span class="food-pill"><span>${m.emoji}</span><span>${foodText}</span></span>`;
+}
+
 const SHELLS = [
-  { id: 'land', name: '粉紅陸地機', color: '#ec4899', cell: '陸地細胞（在陸地場景停留超過 15 分鐘 ×4）', baby: '陸地 Baby', babyWiki: 'Rikukids', shape: 'ears', palette: ['#f9a8d4', '#fdf2f8', '#db2777'] },
-  { id: 'ocean', name: '藍色海洋機', color: '#0ea5e9', cell: '海洋細胞（在海洋場景停留超過 15 分鐘 ×4）', baby: '海洋 Baby', babyWiki: 'Mizukids', shape: 'fin', palette: ['#7dd3fc', '#f0f9ff', '#0284c7'] },
-  { id: 'sky', name: '紫色天空機', color: '#8b5cf6', cell: '天空細胞（在天空場景停留超過 15 分鐘 ×4）', baby: '天空 Baby', babyWiki: 'Sorakids', shape: 'wing', palette: ['#c4b5fd', '#f5f3ff', '#7c3aed'] },
-  { id: 'forest', name: '翡翠森林機', color: '#10b981', cell: '森林細胞（在森林場景停留超過 15 分鐘 ×4）', baby: '森林 Baby', babyWiki: 'Morikids', shape: 'leaf', palette: ['#6ee7b7', '#ecfdf5', '#059669'] },
-  { id: 'glacier', name: '白色冰川機', color: '#06b6d4', cell: '冰川細胞（在極地冰原停留超過 15 分鐘 ×4）', baby: '冰川 Baby', babyWiki: 'Hyogakids', shape: 'crown', palette: ['#a5f3fc', '#ecfeff', '#0891b2'] },
-  { id: 'tropical', name: '橘色熱帶機', color: '#f97316', cell: '熱帶細胞（在南國沙灘停留超過 15 分鐘 ×4）', baby: '熱帶 Baby', babyWiki: 'Nangokukids', shape: 'flower', palette: ['#fdba74', '#fff7ed', '#ea580c'] },
-  { id: 'cosmos', name: '霓虹宇宙機', color: '#6366f1', cell: '宇宙細胞（在星空軌道停留超過 15 分鐘 ×4）', baby: '宇宙 Baby', babyWiki: 'Uchukids', shape: 'star', palette: ['#a5b4fc', '#eef2ff', '#4f46e5'] }
+  { id: 'land', name: '粉紅陸地機', color: '#ec4899', cell: '陸地細胞（在陸地場景停留超過 15 分鐘 ×4）', baby: '陸地 Baby', babyWiki: 'Rikukids', shape: 'ears', palette: ['#f472b6', '#fce7f3', '#db2777'] },
+  { id: 'ocean', name: '藍色海洋機', color: '#0ea5e9', cell: '海洋細胞（在海洋場景停留超過 15 分鐘 ×4）', baby: '海洋 Baby', babyWiki: 'Mizukids', shape: 'fin', palette: ['#38bdf8', '#e0f2fe', '#0284c7'] },
+  { id: 'sky', name: '紫色天空機', color: '#8b5cf6', cell: '天空細胞（在天空場景停留超過 15 分鐘 ×4）', baby: '天空 Baby', babyWiki: 'Sorakids', shape: 'wing', palette: ['#a78bfa', '#ede9fe', '#7c3aed'] },
+  { id: 'forest', name: '翡翠森林機', color: '#10b981', cell: '森林細胞（在森林場景停留超過 15 分鐘 ×4）', baby: '森林 Baby', babyWiki: 'Morikids', shape: 'leaf', palette: ['#34d399', '#d1fae5', '#059669'] },
+  { id: 'glacier', name: '白色冰川機', color: '#06b6d4', cell: '冰川細胞（在極地冰原停留超過 15 分鐘 ×4）', baby: '冰川 Baby', babyWiki: 'Hyogakids', shape: 'crown', palette: ['#22d3ee', '#cffafe', '#0891b2'] },
+  { id: 'tropical', name: '橘色熱帶機', color: '#f97316', cell: '熱帶細胞（在南國沙灘停留超過 15 分鐘 ×4）', baby: '熱帶 Baby', babyWiki: 'Nangokukids', shape: 'flower', palette: ['#fb923c', '#ffedd5', '#ea580c'] },
+  { id: 'cosmos', name: '霓虹宇宙機', color: '#6366f1', cell: '宇宙細胞（在星空軌道停留超過 15 分鐘 ×4）', baby: '宇宙 Baby', babyWiki: 'Uchukids', shape: 'star', palette: ['#818cf8', '#e0e7ff', '#4f46e5'] }
 ];
 
-// Branches: [shellId, teenName, teenWiki, food, adults: [[id, name, wikiName, care, fallbackShape], ...]]
 const BRANCHES = [
   // LAND
   ['land', '吼吼青年', 'Gaaoyoung', '餵肉！', [
@@ -1049,7 +1085,7 @@ const BRANCHES = [
     ['sky_19', '岩漿吉', 'Magmatchi', '6+', 'cloud']
   ]],
 
-  // FOREST (翡翠森林機)
+  // FOREST
   ['forest', '森之吼吼青年', 'Morigaaoyoung', '餵森林肉！', [
     ['forest_1', '森梟吉', 'Hohotchi', '0', 'wing'],
     ['forest_2', '狐狸吉', 'Konkotchi', '0-1', 'ears'],
@@ -1078,7 +1114,7 @@ const BRANCHES = [
     ['forest_19', '白蘿蔔吉', 'Radishtchi', '6+', 'leaf']
   ]],
 
-  // GLACIER (白色冰川機)
+  // GLACIER
   ['glacier', '雪原青年', 'Hyogayoung', '餵冰魚！', [
     ['glacier_1', '白熊吉', 'Shirokumatchi', '0', 'ears'],
     ['glacier_2', '企鵝吉', 'Penguintchi', '0-1', 'wing'],
@@ -1094,7 +1130,7 @@ const BRANCHES = [
     ['glacier_10', '冰晶鳳凰吉(雪莓)', 'Phoenixtchi', 'secret', 'crown']
   ]],
 
-  // TROPICAL (橘色熱帶機)
+  // TROPICAL
   ['tropical', '浪花青年', 'Namiyoung', '餵椰子！', [
     ['tropical_1', '扶桑花吉', 'Hibiscustchi', '0', 'flower'],
     ['tropical_2', '鳳梨吉', 'Painatchi', '0-1', 'crown'],
@@ -1110,7 +1146,7 @@ const BRANCHES = [
     ['tropical_10', '太陽神鳥吉(芒果)', 'Taiyotchi', 'secret', 'star']
   ]],
 
-  // COSMOS (霓虹宇宙機)
+  // COSMOS
   ['cosmos', '星軌青年', 'Hoshiyoung', '餵星塵糖！', [
     ['cosmos_1', '星空兔吉', 'Hoshiusatchi', '0', 'ears'],
     ['cosmos_2', '太空貓吉', 'Uchunyantchi', '0-1', 'ears'],
@@ -1157,7 +1193,7 @@ ALL_CHARACTERS.push({
   shellId: 'land',
   shellName: '全機型共通特殊進化',
   shellColor: '#f59e0b',
-  palette: ['#fde047', '#fef9c3', '#eab308'],
+  palette: ['#facc15', '#fef9c3', '#eab308'],
   cell: 'Baby 期 4 小時內「未長出 4 個相同場景細胞」（需在各場景間頻繁移動）',
   baby: '蛋蛋 Baby',
   teenName: '直接定型（不進入青年期）',
@@ -1169,7 +1205,7 @@ ALL_CHARACTERS.push({
 
 // ==================== 2. STATE & LOCALSTORAGE ====================
 const STORAGE_KEY = 'tama_paradise_state_v3';
-const IMG_CACHE_KEY = 'tama_img_cache_v3';
+const IMG_CACHE_KEY = 'tama_img_cache_v4';
 
 let state = {
   owned: [],
@@ -1211,7 +1247,7 @@ function saveState(markUnsaved = true) {
   updateHeaderStats();
 }
 
-// ==================== 3. WIKI OFFICIAL IMAGE + TAMAGOTCHI PIXEL SPRITE ====================
+// ==================== 3. WIKI FETCH + SIMPLIFIED TAMA-DEVICE SPRITE ====================
 function isValidWikiArtworkUrl(url) {
   if (!url) return false;
   const lower = url.toLowerCase();
@@ -1227,10 +1263,12 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
     localStorage.removeItem(IMG_CACHE_KEY);
   }
 
+  const foodTitles = Object.values(FOOD_META).map(f => f.wiki).filter(Boolean);
   const allTitles = [
     ...ALL_CHARACTERS.map(c => c.wikiName),
     ...SHELLS.map(s => s.babyWiki),
-    ...BRANCHES.map(b => b[2])
+    ...BRANCHES.map(b => b[2]),
+    ...foodTitles
   ].filter(Boolean);
 
   const uniqueTitles = [...new Set(allTitles)];
@@ -1270,97 +1308,68 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
 }
 
 function refreshOfficialImages() {
-  showToast('正在從官方 Wiki 重新抓取角色立繪...');
+  showToast('正在從官方 Wiki 重新抓取角色與食物圖片...');
   fetchWikiImagesBatch(true).then(() => {
     showToast('官方圖庫已更新完成！');
   });
 }
 
-// Deterministic Tamagotchi-style pixel-grid sprite generator (replaces generic face/emoji)
-function buildTamaPixelSprite(seedKey, shape, palette = ['#f9a8d4', '#fdf2f8', '#db2777']) {
+// Simplified Tamagotchi-device icon SVG (egg/device shell + simplified pixel inner screen)
+function buildSimplifiedDeviceSvg(seedKey, shape, palette = ['#f472b6', '#fce7f3', '#db2777']) {
   let hash = 0;
   const str = String(seedKey || 'tama');
   for (let i = 0; i < str.length; i++) {
     hash = ((hash << 5) - hash) + str.charCodeAt(i);
     hash |= 0;
   }
-  const absH = Math.abs(hash);
-  const mainCol = palette[0] || '#f9a8d4';
-  const bellyCol = palette[1] || '#ffffff';
-  const accentCol = palette[2] || '#ec4899';
+  const h = Math.abs(hash);
+  const shellMain = palette[0] || '#f472b6';
+  const screenBg = palette[1] || '#fdf2f8';
+  const accent = palette[2] || '#db2777';
   const dark = '#2d2638';
 
-  const eyeStyle = absH % 4;
-  let eyesSvg = `
-    <rect x="7" y="9" width="2" height="3" fill="${dark}"/>
-    <rect x="13" y="9" width="2" height="3" fill="${dark}"/>
+  const variant = h % 3;
+  let innerPixel = `
+    <rect x="11" y="10" width="2" height="2" fill="${dark}"/>
+    <rect x="17" y="10" width="2" height="2" fill="${dark}"/>
+    <rect x="13" y="14" width="4" height="2" fill="${dark}"/>
   `;
-  if (eyeStyle === 1) {
-    eyesSvg = `
-      <rect x="7" y="8" width="2" height="4" fill="${dark}"/>
-      <rect x="7" y="8" width="1" height="1" fill="#fff"/>
-      <rect x="13" y="8" width="2" height="4" fill="${dark}"/>
-      <rect x="13" y="8" width="1" height="1" fill="#fff"/>
+  if (variant === 1) {
+    innerPixel = `
+      <rect x="10" y="9" width="3" height="3" fill="${dark}"/>
+      <rect x="17" y="9" width="3" height="3" fill="${dark}"/>
+      <rect x="12" y="14" width="6" height="1.5" fill="${dark}"/>
     `;
-  } else if (eyeStyle === 2) {
-    eyesSvg = `
-      <rect x="6" y="9" width="3" height="2" fill="${dark}"/>
-      <rect x="13" y="9" width="3" height="2" fill="${dark}"/>
-    `;
-  } else if (eyeStyle === 3) {
-    eyesSvg = `
-      <rect x="7" y="9" width="2" height="2" fill="${dark}"/>
-      <rect x="13" y="9" width="2" height="2" fill="${dark}"/>
-      <rect x="6" y="11" width="1" height="1" fill="${accentCol}"/>
-      <rect x="15" y="11" width="1" height="1" fill="${accentCol}"/>
+  } else if (variant === 2) {
+    innerPixel = `
+      <rect x="11" y="10" width="2" height="2" fill="${dark}"/>
+      <rect x="17" y="10" width="2" height="2" fill="${dark}"/>
+      <rect x="10" y="12" width="2" height="1.5" fill="${accent}"/>
+      <rect x="18" y="12" width="2" height="1.5" fill="${accent}"/>
+      <rect x="14" y="14" width="2" height="1.5" fill="${dark}"/>
     `;
   }
 
-  let headGear = '';
-  if (shape === 'ears') {
-    headGear = `
-      <rect x="5" y="2" width="3" height="4" fill="${mainCol}" stroke="${dark}" stroke-width="1"/>
-      <rect x="14" y="2" width="3" height="4" fill="${mainCol}" stroke="${dark}" stroke-width="1"/>
-    `;
-  } else if (shape === 'fin') {
-    headGear = `
-      <rect x="10" y="2" width="2" height="4" fill="${accentCol}" stroke="${dark}" stroke-width="1"/>
-      <rect x="2" y="10" width="3" height="3" fill="${mainCol}" stroke="${dark}" stroke-width="1"/>
-      <rect x="17" y="10" width="3" height="3" fill="${mainCol}" stroke="${dark}" stroke-width="1"/>
-    `;
-  } else if (shape === 'wing') {
-    headGear = `
-      <rect x="2" y="9" width="3" height="4" fill="${bellyCol}" stroke="${dark}" stroke-width="1"/>
-      <rect x="17" y="9" width="3" height="4" fill="${bellyCol}" stroke="${dark}" stroke-width="1"/>
-    `;
-  } else if (shape === 'leaf' || shape === 'flower') {
-    headGear = `
-      <rect x="8" y="2" width="2" height="3" fill="#34d399" stroke="${dark}" stroke-width="1"/>
-      <rect x="12" y="2" width="2" height="3" fill="#f472b6" stroke="${dark}" stroke-width="1"/>
-    `;
-  } else if (shape === 'horn') {
-    headGear = `
-      <rect x="10" y="1" width="2" height="5" fill="#fde047" stroke="${dark}" stroke-width="1"/>
-    `;
-  } else if (shape === 'crown' || shape === 'star') {
-    headGear = `
-      <rect x="7" y="2" width="8" height="3" fill="#facc15" stroke="${dark}" stroke-width="1"/>
-    `;
-  } else if (shape === 'cloud') {
-    headGear = `
-      <rect x="8" y="3" width="6" height="3" fill="${bellyCol}" stroke="${dark}" stroke-width="1"/>
+  let crownOrAntenna = '';
+  if (shape === 'horn' || shape === 'crown' || shape === 'star') {
+    crownOrAntenna = `<rect x="13.5" y="1.5" width="3" height="2.5" fill="${accent}"/>`;
+  } else if (shape === 'ears' || shape === 'wing') {
+    crownOrAntenna = `
+      <rect x="9" y="2" width="2.5" height="2.5" fill="${shellMain}" stroke="${dark}" stroke-width="1"/>
+      <rect x="18.5" y="2" width="2.5" height="2.5" fill="${shellMain}" stroke="${dark}" stroke-width="1"/>
     `;
   }
 
   return `
-    <svg viewBox="0 0 22 22" width="100%" height="100%" shape-rendering="crispEdges">
-      ${headGear}
-      <rect x="5" y="6" width="12" height="11" rx="3" fill="${mainCol}" stroke="${dark}" stroke-width="1.2"/>
-      <rect x="7" y="12" width="8" height="4" rx="1" fill="${bellyCol}"/>
-      ${eyesSvg}
-      <rect x="10" y="12" width="2" height="1" fill="${dark}"/>
-      <rect x="4" y="17" width="3" height="2" fill="${dark}"/>
-      <rect x="15" y="17" width="3" height="2" fill="${dark}"/>
+    <svg viewBox="0 0 30 30" width="100%" height="100%" shape-rendering="crispEdges">
+      ${crownOrAntenna}
+      <path d="M15 4 C9 4 5.5 10.5 5.5 17.5 C5.5 23.5 9.8 27 15 27 C20.2 27 24.5 23.5 24.5 17.5 C24.5 10.5 21 4 15 4 Z"
+        fill="${shellMain}" stroke="${dark}" stroke-width="1.6"/>
+      <rect x="8.5" y="7.5" width="13" height="10.5" rx="2.5" fill="${screenBg}" stroke="${dark}" stroke-width="1.3"/>
+      ${innerPixel}
+      <circle cx="10.5" cy="21.5" r="1.4" fill="#fff" opacity="0.85"/>
+      <circle cx="15" cy="22.5" r="1.4" fill="#fff" opacity="0.85"/>
+      <circle cx="19.5" cy="21.5" r="1.4" fill="#fff" opacity="0.85"/>
     </svg>
   `;
 }
@@ -1371,20 +1380,20 @@ function getArtworkByWikiKey(wikiKey, shape, palette, customUrl = '') {
   if (isValidWikiArtworkUrl(wikiUrl)) {
     return { url: wikiUrl, source: '官方立繪', type: 'wiki' };
   }
-  return { url: '', source: '塔麻圖素', type: 'illus', svg: buildTamaPixelSprite(wikiKey, shape, palette) };
+  return { url: '', source: '電子機簡化', type: 'illus', svg: buildSimplifiedDeviceSvg(wikiKey, shape, palette) };
 }
 
 function renderAvatarHtml(char, size = 72) {
-  const palette = char.palette || ['#f9a8d4', '#fdf2f8', '#db2777'];
+  const palette = char.palette || ['#f472b6', '#fce7f3', '#db2777'];
   const info = getArtworkByWikiKey(char.wikiName, char.shape, palette, state.customImages[char.id]);
   const badgeCls = info.type === 'custom' ? 'custom' : (info.type === 'illus' ? 'illus' : '');
-  const fallbackSprite = buildTamaPixelSprite(char.wikiName || char.id, char.shape, palette);
+  const fallbackDevice = buildSimplifiedDeviceSvg(char.wikiName || char.id, char.shape, palette);
 
   const inner = info.url
     ? `<img src="${info.url}" alt="${char.name}" referrerpolicy="no-referrer"
          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-       <div class="tama-sprite-wrap" style="display:none;">${fallbackSprite}</div>`
-    : `<div class="tama-sprite-wrap">${info.svg}</div>`;
+       <div class="tama-device-wrap" style="display:none;">${fallbackDevice}</div>`
+    : `<div class="tama-device-wrap">${info.svg}</div>`;
 
   return `
     <div class="tama-avatar" style="width:${size}px;height:${size}px;" onclick="event.stopPropagation();openLightbox('${char.id}')">
@@ -1394,19 +1403,19 @@ function renderAvatarHtml(char, size = 72) {
   `;
 }
 
-function renderStageSpriteHtml(wikiKey, shape, palette, size = 56) {
+function renderStageDeviceHtml(wikiKey, shape, palette, size = 58) {
   const wikiUrl = imgCache[wikiKey];
-  const fallbackSprite = buildTamaPixelSprite(wikiKey, shape, palette);
+  const fallbackDevice = buildSimplifiedDeviceSvg(wikiKey, shape, palette);
   if (isValidWikiArtworkUrl(wikiUrl)) {
     return `
       <div style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;">
         <img src="${wikiUrl}" alt="" referrerpolicy="no-referrer" style="width:92%;height:92%;object-fit:contain;"
           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-        <div class="tama-sprite-wrap" style="display:none;width:100%;height:100%;">${fallbackSprite}</div>
+        <div class="tama-device-wrap" style="display:none;width:100%;height:100%;">${fallbackDevice}</div>
       </div>
     `;
   }
-  return `<div class="tama-sprite-wrap" style="width:${size}px;height:${size}px;">${fallbackSprite}</div>`;
+  return `<div class="tama-device-wrap" style="width:${size}px;height:${size}px;">${fallbackDevice}</div>`;
 }
 
 // ==================== 4. HELPERS & FORMATTING ====================
@@ -1532,7 +1541,7 @@ function renderFullEvolutionChart() {
   leftCol.innerHTML = `
     <div class="hub-center-egg">
       <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">TAMAGOTCHI PARADISE</div>
-      <div style="width:52px;height:52px;margin:0 auto;">${renderStageSpriteHtml('Babymarutchi', 'round', ['#f472b6', '#ffffff', '#a855f7'], 52)}</div>
+      <div style="width:52px;height:52px;margin:0 auto;">${renderStageDeviceHtml('Babymarutchi', 'round', ['#f472b6', '#ffffff', '#a855f7'], 52)}</div>
       <div style="font-weight:900;font-size:14px;margin-top:4px;">蛋蛋起點</div>
       <div style="font-size:11px;color:var(--muted);margin-top:2px;">停留場景超過 15 分鐘長出 4 個細胞</div>
     </div>
@@ -1542,7 +1551,7 @@ function renderFullEvolutionChart() {
     <div class="hub-baby-grid">
       ${SHELLS.slice(0, 4).map(s => `
         <div class="hub-baby-chip" onclick="uiState.overviewShell='${s.id}';renderOverviewTabs();renderOverview();">
-          <div style="width:42px;height:42px;margin:0 auto;">${renderStageSpriteHtml(s.babyWiki, s.shape, s.palette, 42)}</div>
+          <div style="width:42px;height:42px;margin:0 auto;">${renderStageDeviceHtml(s.babyWiki, s.shape, s.palette, 42)}</div>
           <div style="font-size:11px;font-weight:800;margin-top:3px;">${s.baby}</div>
           <div style="font-size:10px;color:${s.color};font-weight:700;">${s.name.replace('機','')}</div>
         </div>
@@ -1553,7 +1562,7 @@ function renderFullEvolutionChart() {
 
     <div class="hub-baby-chip ${giantOwned ? 'owned' : ''}" style="width:100%;background:#fffbeb;border-color:#fcd34d;" onclick="openDetailModal('giant_baby')">
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
-        <div style="width:36px;height:36px;">${renderStageSpriteHtml('Babymarutchi', 'round', ['#fde047', '#fffbeb', '#f59e0b'], 36)}</div>
+        <div style="width:36px;height:36px;">${renderStageDeviceHtml('Babymarutchi', 'round', ['#fde047', '#fffbeb', '#f59e0b'], 36)}</div>
         <div style="text-align:left;">
           <div style="font-size:12px;font-weight:900;">巨型 Baby ${giantOwned ? '✓' : ''}</div>
           <div style="font-size:10px;color:#92400e;">停止生長分支</div>
@@ -1562,13 +1571,13 @@ function renderFullEvolutionChart() {
     </div>
   `;
 
-  rightMat.innerHTML = BRANCHES.map(([shellId, teenName, teenWiki, food, adults]) => {
+  rightMat.innerHTML = BRANCHES.map(([shellId, teenName, , food, adults]) => {
     const shell = SHELLS.find(s => s.id === shellId);
     return `
       <div class="matrix-branch-card" style="border-top:3px solid ${shell.color};">
         <div class="matrix-branch-top">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <div style="width:30px;height:30px;">${renderStageSpriteHtml(teenWiki, shell.shape, shell.palette, 30)}</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${renderFoodVisualIconHtml(food, 34)}
             <div>
               <div style="font-size:11px;font-weight:900;color:${shell.color};">${shell.name.replace('機','')} · ${teenName}</div>
               ${renderFoodBadgeHtml(food)}
@@ -1582,7 +1591,7 @@ function renderFullEvolutionChart() {
             const info = getArtworkByWikiKey(c.wikiName, c.shape, c.palette, state.customImages[c.id]);
             const sprite = info.url
               ? `<img src="${info.url}" alt="${c.name}" referrerpolicy="no-referrer" style="width:34px;height:34px;object-fit:contain;" />`
-              : `<div class="tama-sprite-wrap" style="width:34px;height:34px;">${info.svg}</div>`;
+              : `<div class="tama-device-wrap" style="width:34px;height:34px;">${info.svg}</div>`;
             return `
               <div class="mini-tree-node ${isOwned ? 'owned' : ''}" onclick="openDetailModal('${c.id}')" title="${c.name}（${formatCareLabel(c.care)}）">
                 <span class="mini-cond">${c.care === 'secret' ? '通訊' : c.care}</span>
@@ -1643,16 +1652,16 @@ function renderOverview() {
         </div>
         <div class="tree-layout">
           <div class="baby-col">
-            ${renderStageSpriteHtml(shell.babyWiki, shell.shape, shell.palette, 64)}
+            ${renderStageDeviceHtml(shell.babyWiki, shell.shape, shell.palette, 64)}
             <div style="font-weight:800;font-size:14px;margin-top:6px;">${shell.baby}</div>
             <div style="font-size:11px;color:var(--muted);margin-top:4px;">停留 15 分鐘<br>長出 4 個細胞</div>
           </div>
           <div class="branches-col">
-            ${shellBranches.map(([, teenName, teenWiki, food, adults]) => `
+            ${shellBranches.map(([, teenName, , food, adults]) => `
               <div class="branch-row">
                 <div class="teen-box">
-                  ${renderStageSpriteHtml(teenWiki, shell.shape, shell.palette, 48)}
-                  <div style="font-weight:800;font-size:13px;margin-top:3px;">${teenName}</div>
+                  ${renderFoodVisualIconHtml(food, 52)}
+                  <div style="font-weight:800;font-size:13px;margin-top:2px;">${teenName}</div>
                   ${renderFoodBadgeHtml(food)}
                 </div>
                 <div class="adults-grid">
@@ -1957,7 +1966,10 @@ function renderTracker() {
 
         <div class="step-box">
           <div><b>1. 場景細胞：</b>${c.cell}</div>
-          <div style="margin-top:3px;"><b>2. 兒童餵食：</b>${renderFoodBadgeHtml(c.food)}（進化為 ${c.teenName}）</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+            ${renderFoodVisualIconHtml(c.food, 36)}
+            <div><b>2. 兒童餵食：</b>${renderFoodBadgeHtml(c.food)}（進化為 ${c.teenName}）</div>
+          </div>
           <div style="margin-top:4px;"><b>3. 青年條件：</b>${formatCareLabel(c.care)}</div>
         </div>
 
@@ -2107,7 +2119,10 @@ function openDetailModal(charId) {
     <div class="step-box" style="margin-bottom:12px;">
       <div style="font-weight:800;margin-bottom:4px;">完整三階段進化路線</div>
       <div><b>第 1 步（Baby 細胞）：</b>${c.cell} ➔ <b>${c.baby}</b></div>
-      <div style="margin-top:3px;"><b>第 2 步（兒童期餵食）：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+        ${renderFoodVisualIconHtml(c.food, 36)}
+        <div><b>第 2 步（兒童期餵食）：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
+      </div>
       <div style="margin-top:4px;"><b>第 3 步（青年期照料）：</b><span style="color:#be185d;font-weight:800;">${formatCareLabel(c.care)}</span> ➔ <b>${c.name}</b></div>
     </div>
 
@@ -2188,7 +2203,7 @@ function clearCustomPhoto(charId) {
 function openLightbox(charId) {
   const c = ALL_CHARACTERS.find(x => x.id === charId);
   if (!c) return;
-  const palette = c.palette || ['#f9a8d4', '#fdf2f8', '#db2777'];
+  const palette = c.palette || ['#f472b6', '#fce7f3', '#db2777'];
   const info = getArtworkByWikiKey(c.wikiName, c.shape, palette, state.customImages[c.id]);
   if (!info.url) {
     openDetailModal(charId);
