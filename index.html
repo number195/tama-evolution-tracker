@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Tamagotchi Paradise 塔麻可吉樂園｜全景進化樹狀圖 &amp; 培育圖鑑</title>
+<link id="mametchiFavicon" rel="icon" type="image/png" href="" />
 <style>
   :root {
     --bg: #fdf8ff;
@@ -31,7 +32,8 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: 84px;
+    padding-bottom: 88px;
+    overflow-x: hidden;
   }
 
   /* Header */
@@ -39,10 +41,10 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 10px 14px;
   }
   .header-inner {
     max-width: 1240px;
@@ -51,48 +53,55 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-logo {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #f472b6, #a855f7);
-    color: #fff;
+    background: #fef9c3;
+    border: 1.5px solid #e9d5ff;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.14);
   }
-  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.2; }
-  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-logo img { width: 88%; height: 88%; object-fit: contain; }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
   .pill-stat {
     background: var(--accent-soft);
     color: #be185d;
     font-weight: 700;
-    font-size: 13px;
-    padding: 6px 12px;
+    font-size: 12px;
+    padding: 6px 10px;
     border-radius: 999px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
+    white-space: nowrap;
   }
   .btn {
     border: 1px solid var(--border);
     background: #fff;
     color: var(--text);
-    padding: 7px 12px;
+    padding: 7px 11px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    gap: 4px;
+    min-height: 34px;
     transition: all 0.16s ease;
+    white-space: nowrap;
   }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
   .btn:active { transform: scale(0.97); }
@@ -104,25 +113,28 @@
   /* Nav Tabs */
   .nav-bar {
     max-width: 1240px;
-    margin: 14px auto 0;
-    padding: 0 16px;
+    margin: 10px auto 0;
+    padding: 0 14px;
     display: flex;
-    gap: 8px;
+    gap: 6px;
     overflow-x: auto;
+    scrollbar-width: none;
   }
+  .nav-bar::-webkit-scrollbar { display: none; }
   .nav-tab {
     border: 1px solid var(--border);
     background: #fff;
     color: var(--muted);
-    padding: 9px 15px;
-    border-radius: 14px;
-    font-size: 14px;
+    padding: 8px 13px;
+    border-radius: 13px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    min-height: 38px;
   }
   .nav-tab.active { background: var(--text); color: #fff; border-color: var(--text); }
   .badge-count {
@@ -130,12 +142,12 @@
     color: #db2777;
     padding: 1px 7px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11px;
   }
   .nav-tab.active .badge-count { background: #ec4899; color: #fff; }
 
   /* Main Container */
-  main { max-width: 1240px; margin: 16px auto; padding: 0 16px; }
+  main { max-width: 1240px; margin: 14px auto; padding: 0 14px; }
   .view-section { display: none; }
   .view-section.active { display: block; }
 
@@ -144,15 +156,18 @@
     background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px 14px;
-    margin-bottom: 16px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
   }
-  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+  @media (min-width: 768px) {
+    .filter-group { width: auto; }
+  }
   select, input[type="text"], textarea {
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -161,16 +176,26 @@
     color: var(--text);
     background: #faf7fd;
     font-family: inherit;
+    min-height: 36px;
+  }
+  @media (max-width: 640px) {
+    select, input[type="text"] {
+      flex: 1 1 calc(50% - 6px);
+      min-width: 120px;
+    }
   }
   .toggle-chip {
     border: 1px solid var(--border);
     background: #faf7fd;
     padding: 6px 11px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     user-select: none;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
   }
   .toggle-chip.active { background: var(--accent-soft); border-color: var(--accent); color: #be185d; }
 
@@ -235,11 +260,7 @@
     box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
     image-rendering: pixelated;
   }
-  .teen-food-img-box img {
-    width: 88%;
-    height: 88%;
-    object-fit: contain;
-  }
+  .teen-food-img-box img { width: 88%; height: 88%; object-fit: contain; }
   .food-pill {
     margin-top: 4px;
     font-size: 11px;
@@ -252,19 +273,29 @@
     align-items: center;
     gap: 4px;
     border: 1px solid #fcd34d;
+    max-width: 100%;
   }
 
   /* OVERVIEW TREE */
-  .shell-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+  .shell-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .shell-tabs::-webkit-scrollbar { display: none; }
   .shell-tab {
     border: 1px solid var(--border);
     background: #fff;
     padding: 7px 12px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
+    min-height: 34px;
   }
   .shell-tab.active { color: #fff; border-color: transparent; }
 
@@ -272,9 +303,9 @@
   .full-chart-panel {
     background: linear-gradient(180deg, #fffbfe 0%, #f7f2ff 100%);
     border: 2px solid #e4d4f7;
-    border-radius: 22px;
-    padding: 16px;
-    margin-bottom: 18px;
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 16px;
     box-shadow: var(--shadow);
   }
   .full-chart-header {
@@ -282,13 +313,13 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
   .chart-split-layout {
     display: grid;
     grid-template-columns: 270px 1fr;
-    gap: 16px;
+    gap: 14px;
     align-items: start;
   }
   @media (max-width: 900px) {
@@ -297,20 +328,20 @@
   .left-hub-column {
     background: #ffffff;
     border: 1.5px solid #e6daf5;
-    border-radius: 18px;
-    padding: 14px;
+    border-radius: 16px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 10px;
+    gap: 8px;
   }
   .hub-center-egg {
     width: 100%;
     background: linear-gradient(135deg, #fce7f3, #ede9fe);
     border: 2px dashed #c084fc;
-    border-radius: 16px;
-    padding: 12px 10px;
+    border-radius: 14px;
+    padding: 10px 8px;
   }
   .hub-step-arrow {
     font-size: 11px;
@@ -338,14 +369,17 @@
 
   .right-radial-matrix {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .right-radial-matrix { grid-template-columns: 1fr; }
   }
   .matrix-branch-card {
     background: #ffffff;
     border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 11px;
+    border-radius: 15px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -361,13 +395,13 @@
   .matrix-adults-strip {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 5px;
+    gap: 4px;
   }
   .mini-tree-node {
     position: relative;
     border: 1.2px solid var(--border);
     border-radius: 10px;
-    padding: 5px 3px;
+    padding: 5px 2px;
     background: #fff;
     display: flex;
     flex-direction: column;
@@ -375,6 +409,7 @@
     text-align: center;
     cursor: pointer;
     transition: 0.14s;
+    min-width: 0;
   }
   .mini-tree-node:hover { transform: translateY(-2px); border-color: var(--accent); }
   .mini-tree-node.owned { border-color: var(--green); background: #f0fdf4; }
@@ -384,43 +419,53 @@
     color: #6b21a8;
     background: #f3e8ff;
     border-radius: 4px;
-    padding: 1px 4px;
+    padding: 1px 3px;
     margin-bottom: 3px;
     line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .mini-name {
     font-size: 10px;
     font-weight: 800;
-    margin-top: 3px;
+    margin-top: 2px;
     line-height: 1.15;
-    word-break: break-all;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .overview-wrapper {
     background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 12px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  .overview-canvas { transform-origin: top left; transition: transform 0.15s ease; min-width: 900px; }
+  .overview-canvas { transform-origin: top left; transition: transform 0.15s ease; min-width: 860px; }
   .shell-section {
     border: 2px solid var(--border);
-    border-radius: 20px;
-    padding: 16px;
-    margin-bottom: 22px;
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 18px;
     background: #fcfaff;
   }
   .shell-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
     border-bottom: 1px dashed var(--border);
   }
-  .shell-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .tree-layout { display: grid; grid-template-columns: 145px 1fr; gap: 16px; align-items: stretch; }
+  .shell-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .tree-layout { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: stretch; }
   .baby-col {
     display: flex;
     flex-direction: column;
@@ -428,20 +473,20 @@
     justify-content: center;
     background: #fff;
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 12px 8px;
+    border-radius: 15px;
+    padding: 10px 6px;
     text-align: center;
   }
   .branches-col { display: flex; flex-direction: column; gap: 10px; }
   .branch-row {
     display: grid;
-    grid-template-columns: 165px 1fr;
-    gap: 12px;
+    grid-template-columns: 160px 1fr;
+    gap: 10px;
     align-items: center;
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px 12px;
+    padding: 10px;
   }
   .teen-box {
     display: flex;
@@ -449,14 +494,14 @@
     align-items: center;
     text-align: center;
     border-right: 1px dashed var(--border);
-    padding-right: 10px;
+    padding-right: 8px;
   }
-  .adults-grid { display: grid; grid-template-columns: repeat(5, minmax(114px, 1fr)); gap: 8px; }
+  .adults-grid { display: grid; grid-template-columns: repeat(5, minmax(110px, 1fr)); gap: 8px; }
   .node-card {
     position: relative;
     border: 1.5px solid var(--border);
     border-radius: 14px;
-    padding: 8px 6px;
+    padding: 8px 5px;
     background: #fff;
     display: flex;
     flex-direction: column;
@@ -496,7 +541,7 @@
     margin-bottom: 5px;
   }
   .node-cond.secret { background: #fce7f3; color: #be185d; }
-  .node-name { font-size: 12px; font-weight: 800; margin-top: 5px; line-height: 1.2; }
+  .node-name { font-size: 11px; font-weight: 800; margin-top: 5px; line-height: 1.2; }
   .owned-check {
     position: absolute;
     top: 5px;
@@ -516,15 +561,21 @@
 
   /* SWIPE MATCHING */
   .swipe-stage { max-width: 440px; margin: 0 auto; text-align: center; }
-  .swipe-card-wrap { position: relative; height: 455px; margin: 12px 0 18px; touch-action: pan-y; }
+  .swipe-card-wrap {
+    position: relative;
+    height: min(455px, 64vh);
+    min-height: 380px;
+    margin: 10px 0 16px;
+    touch-action: pan-y;
+  }
   .swipe-card {
     position: absolute;
     inset: 0;
     background: #fff;
     border: 1.5px solid var(--border);
-    border-radius: 26px;
+    border-radius: 24px;
     box-shadow: var(--shadow);
-    padding: 20px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -535,26 +586,26 @@
   .swipe-card.dragging { transition: none; cursor: grabbing; }
   .stamp {
     position: absolute;
-    top: 24px;
-    padding: 6px 14px;
+    top: 20px;
+    padding: 5px 12px;
     border-radius: 10px;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 900;
     border: 3px solid;
     opacity: 0;
     pointer-events: none;
     z-index: 5;
   }
-  .stamp-like { left: 20px; color: var(--green); border-color: var(--green); transform: rotate(-12deg); }
-  .stamp-nope { right: 20px; color: var(--red); border-color: var(--red); transform: rotate(12deg); }
+  .stamp-like { left: 16px; color: var(--green); border-color: var(--green); transform: rotate(-12deg); }
+  .stamp-nope { right: 16px; color: var(--red); border-color: var(--red); transform: rotate(12deg); }
 
-  .swipe-controls { display: flex; justify-content: center; gap: 20px; }
+  .swipe-controls { display: flex; justify-content: center; gap: 24px; }
   .circle-btn {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     border: none;
-    font-size: 26px;
+    font-size: 24px;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     transition: transform 0.15s;
@@ -564,24 +615,27 @@
   .btn-like { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; }
 
   /* BREEDING TRACKER LIST */
-  .tracker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .tracker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  @media (max-width: 640px) {
+    .tracker-grid { grid-template-columns: 1fr; }
+  }
   .tracker-card {
     background: #fff;
     border: 1.5px solid var(--border);
-    border-radius: 20px;
-    padding: 16px;
+    border-radius: 18px;
+    padding: 14px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.04);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
-  .step-box { background: #faf7fd; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+  .step-box { background: #faf7fd; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; }
   .counter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .counter-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; }
-  .counter-btns { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
+  .counter-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 4px; text-align: center; }
+  .counter-btns { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; }
   .cnt-btn {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: #f5f3ff;
@@ -603,31 +657,35 @@
   .diag-bad { background: var(--red-soft); color: #991b1b; }
 
   /* DEX GRID */
-  .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+  .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; }
+  @media (max-width: 480px) {
+    .dex-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  }
   .dex-card {
     position: relative;
     background: #fff;
     border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 12px;
+    border-radius: 16px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 6px;
+    gap: 5px;
     transition: 0.15s;
   }
   .dex-card.owned { border-color: var(--green); background: linear-gradient(180deg, #fff, #f0fdf4); }
-  .dex-actions { display: flex; gap: 6px; width: 100%; margin-top: 4px; }
+  .dex-actions { display: flex; gap: 5px; width: 100%; margin-top: 4px; }
   .dex-actions button {
     flex: 1;
     padding: 6px 4px;
     border-radius: 10px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     border: 1px solid var(--border);
     background: #fff;
     cursor: pointer;
+    min-height: 30px;
   }
   .dex-actions button.is-owned { background: var(--green); color: #fff; border-color: var(--green); }
 
@@ -641,17 +699,17 @@
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 14px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-box {
     background: #fff;
-    border-radius: 24px;
+    border-radius: 22px;
     max-width: 520px;
     width: 100%;
     max-height: 88vh;
     overflow-y: auto;
-    padding: 20px;
+    padding: 18px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.22);
   }
   .lightbox {
@@ -677,24 +735,29 @@
   }
   .toast {
     position: fixed;
-    bottom: 24px;
+    bottom: 22px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
     background: #2d2638;
     color: #fff;
-    padding: 10px 18px;
+    padding: 10px 16px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     opacity: 0;
     pointer-events: none;
     transition: 0.25s;
     z-index: 90;
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    max-width: 92vw;
+    text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   .shell-check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+  @media (max-width: 480px) {
+    .shell-check-grid { grid-template-columns: 1fr; }
+  }
   .shell-check-item {
     border: 1.5px solid var(--border);
     border-radius: 12px;
@@ -714,23 +777,20 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-logo">
-        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-          <path d="M16 4C9.5 4 5 11.2 5 19.2C5 25.4 9.6 29 16 29C22.4 29 27 25.4 27 19.2C27 11.2 22.5 4 16 4Z" fill="#fff"/>
-          <rect x="10" y="12" width="12" height="9" rx="2" fill="#2d2638"/>
-        </svg>
+      <div class="brand-logo" title="麻美吉 Mametchi">
+        <img id="headerMametchiImg" src="" alt="麻美吉" />
       </div>
       <div>
         <h1>Tamagotchi Paradise 塔麻可吉樂園</h1>
-        <p>全景進化樹狀圖 &amp; 像素食物攻略圖鑑</p>
+        <p>全景進化樹狀圖 &amp; 手機友善培育圖鑑</p>
       </div>
     </div>
     <div class="header-actions">
       <div class="pill-stat" id="progressPill">已收服 0 / 0 (0%)</div>
-      <button class="btn" onclick="refreshOfficialImages()">🖼️ 更新官方圖庫</button>
-      <button class="btn" onclick="openDevicesModal()">⚙️ 我的機台 (<span id="myDeviceCount">全部</span>)</button>
+      <button class="btn" onclick="refreshOfficialImages()">🖼️ 更新圖庫</button>
+      <button class="btn" onclick="openDevicesModal()">⚙️ 機台 (<span id="myDeviceCount">全部6機</span>)</button>
       <button class="btn" id="backupBtn" onclick="openBackupModal()">
-        💾 引繼碼 / 備份 <span class="dot-alert" id="unsavedDot" style="display:none;"></span>
+        💾 引繼碼 <span class="dot-alert" id="unsavedDot" style="display:none;"></span>
       </button>
     </div>
   </div>
@@ -747,12 +807,11 @@
 <main>
   <!-- VIEW 1: OVERVIEW TREE -->
   <section id="view-overview" class="view-section active">
-    <!-- TOP + LEFT FULL EVOLUTION TREE MAP -->
     <div class="full-chart-panel grayscale-mode" id="fullChartPanel">
       <div class="full-chart-header">
         <div>
-          <strong style="font-size:16px;">🌳 全部圖鑑進化全景樹狀圖</strong>
-          <span style="font-size:12px;color:var(--muted);margin-left:8px;">左側為蛋/細胞起點與各 Baby 分流，右側為各食物路線與進化分支</span>
+          <strong style="font-size:15px;">🌳 全部圖鑑進化全景樹狀圖</strong>
+          <span style="font-size:12px;color:var(--muted);margin-left:6px;">左側為幼年期/細胞分流，右側為各食物路線與進化分支</span>
         </div>
         <button class="btn" id="toggleFullChartBtn" onclick="toggleFullChart()">展開/收合全景樹狀圖</button>
       </div>
@@ -778,7 +837,7 @@
           <option value="secret">跨機通訊隱藏角</option>
         </select>
       </div>
-      <div class="filter-group">
+      <div class="filter-group" style="width:auto;">
         <span style="font-size:12px;color:var(--muted);">縮放：</span>
         <input type="range" min="55" max="100" value="100" id="zoomSlider" oninput="updateZoom(this.value)" />
         <span id="zoomLabel" style="font-size:12px;font-weight:700;width:36px;">100%</span>
@@ -803,7 +862,7 @@
           只抽我機台能養的
         </label>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin:6px 0;">
+      <p style="font-size:12.5px;color:var(--muted);margin:6px 0;">
         往左滑略過 ｜ 往右滑「想養這隻！」自動記錄三階段食譜
       </p>
       <div class="swipe-card-wrap" id="swipeCardWrap"></div>
@@ -916,34 +975,148 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ==================== 1. SHELLS, PIXEL FOODS & WIKI DATABASE ====================
+// ==================== 0. MAMETCHI TRANSPARENT CUTOUT & RESIZER ====================
+// Uses user's Mametchi artwork, removes outer white background, crops tightly, and scales to clean icon size
+const RAW_MAMETCHI_DATA_URL = "";
+let MAMETCHI_CUTOUT_URL = "";
+
+function buildFallbackMametchiSvgDataUrl() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <ellipse cx="21" cy="17" rx="6.5" ry="12.5" fill="#facc15" stroke="#1e3a8a" stroke-width="3"/>
+    <ellipse cx="43" cy="17" rx="6.5" ry="12.5" fill="#facc15" stroke="#1e3a8a" stroke-width="3"/>
+    <ellipse cx="32" cy="37" rx="20" ry="17" fill="#fef08a" stroke="#1e3a8a" stroke-width="3"/>
+    <ellipse cx="24.5" cy="34.5" rx="4.2" ry="5" fill="#1e3a8a"/>
+    <circle cx="26" cy="33" r="1.5" fill="#fff"/>
+    <ellipse cx="39.5" cy="34.5" rx="4.2" ry="5" fill="#1e3a8a"/>
+    <circle cx="41" cy="33" r="1.5" fill="#fff"/>
+    <circle cx="17" cy="40" r="3.2" fill="#f9a8d4"/>
+    <circle cx="47" cy="40" r="3.2" fill="#f9a8d4"/>
+    <path d="M26 42 Q32 47 38 42 Z" fill="#1e3a8a"/>
+    <path d="M22 54 L22 60 M42 54 L42 60" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+function processMametchiCutout(srcUrl, targetSize = 96, callback) {
+  const fallback = buildFallbackMametchiSvgDataUrl();
+  if (!srcUrl) {
+    callback(fallback);
+    return;
+  }
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    try {
+      const w = img.width;
+      const h = img.height;
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+
+      // Flood-fill near-white background from edges so inner white eyes stay intact
+      const visited = new Uint8Array(w * h);
+      const queue = [];
+      const isNearWhite = (idx) => d[idx] > 235 && d[idx + 1] > 235 && d[idx + 2] > 235;
+
+      for (let x = 0; x < w; x++) {
+        queue.push(x, 0);
+        queue.push(x, h - 1);
+      }
+      for (let y = 0; y < h; y++) {
+        queue.push(0, y);
+        queue.push(w - 1, y);
+      }
+
+      let head = 0;
+      while (head < queue.length) {
+        const px = queue[head++];
+        const py = queue[head++];
+        if (px < 0 || px >= w || py < 0 || py >= h) continue;
+        const pos = py * w + px;
+        if (visited[pos]) continue;
+        visited[pos] = 1;
+        const idx = pos * 4;
+        if (isNearWhite(idx)) {
+          d[idx + 3] = 0;
+          queue.push(px + 1, py, px - 1, py, px, py + 1, px, py - 1);
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      // Trim transparent margins
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (d[(y * w + x) * 4 + 3] > 10) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      const out = document.createElement("canvas");
+      out.width = targetSize;
+      out.height = targetSize;
+      const octx = out.getContext("2d");
+
+      if (maxX > minX && maxY > minY) {
+        const cw = maxX - minX + 1;
+        const ch = maxY - minY + 1;
+        const pad = targetSize * 0.08;
+        const scale = Math.min((targetSize - pad * 2) / cw, (targetSize - pad * 2) / ch);
+        const dw = cw * scale;
+        const dh = ch * scale;
+        octx.drawImage(c, minX, minY, cw, ch, (targetSize - dw) / 2, (targetSize - dh) / 2, dw, dh);
+      } else {
+        octx.drawImage(c, 0, 0, targetSize, targetSize);
+      }
+      callback(out.toDataURL("image/png"));
+    } catch {
+      callback(fallback);
+    }
+  };
+  img.onerror = () => callback(fallback);
+  img.src = srcUrl;
+}
+
+function applyMametchiBranding() {
+  const url = MAMETCHI_CUTOUT_URL || buildFallbackMametchiSvgDataUrl();
+  const link = document.getElementById("mametchiFavicon");
+  const hdr = document.getElementById("headerMametchiImg");
+  if (link) link.href = url;
+  if (hdr) hdr.src = url;
+}
+
+// ==================== 1. SHELLS, PIXEL FOODS & GROWTH CHART DATA ====================
 const FOOD_META = {
-  '餵肉！': { label: '大塊肉', wiki: 'Meat', kind: 'meat', c1: '#b45309', c2: '#fbbf24', c3: '#fef3c7' },
-  '餵胡蘿蔔！': { label: '胡蘿蔔', wiki: 'Carrot', kind: 'carrot', c1: '#ea580c', c2: '#fb923c', c3: '#22c55e' },
-  '餵甲蟲！': { label: '甲蟲', wiki: 'Beetle', kind: 'bug', c1: '#15803d', c2: '#a855f7', c3: '#bef264' },
-  '無特定食物': { label: '無特定', wiki: '', kind: 'leaf', c1: '#16a34a', c2: '#4ade80', c3: '#dcfce7' },
-  '餵海鮮！': { label: '海鮮', wiki: 'Seafood', kind: 'seafood', c1: '#e11d48', c2: '#fb7185', c3: '#38bdf8' },
-  '餵海藻！': { label: '海藻', wiki: 'Seaweed', kind: 'kelp', c1: '#0d9488', c2: '#2dd4bf', c3: '#99f6e4' },
-  '餵浮游生物！': { label: '浮游生物', wiki: 'Plankton', kind: 'plankton', c1: '#eab308', c2: '#fef08a', c3: '#38bdf8' },
-  '餵雞肉！': { label: '飛天雞肉', wiki: 'Chicken', kind: 'chicken', c1: '#d97706', c2: '#fef3c7', c3: '#f59e0b' },
-  '餵玉米！': { label: '玉米', wiki: 'Corn', kind: 'corn', c1: '#eab308', c2: '#fde047', c3: '#4ade80' },
-  '餵糖漿！': { label: '蜂蜜糖漿', wiki: 'Syrup', kind: 'syrup', c1: '#f59e0b', c2: '#fef08a', c3: '#b45309' },
-  '餵森林肉！': { label: '叉燒肉', wiki: 'Meat', kind: 'meat', c1: '#dc2626', c2: '#f87171', c3: '#fde68a' },
-  '餵野果！': { label: '柿子果', wiki: 'Berry', kind: 'berry', c1: '#ea580c', c2: '#fb923c', c3: '#16a34a' },
-  '餵竹筍！': { label: '赤竹葉', wiki: 'Bamboo', kind: 'kelp', c1: '#15803d', c2: '#4ade80', c3: '#bbf7d0' },
-  '餵冰魚！': { label: '冰晶魚', wiki: 'Fish', kind: 'fish', c1: '#0284c7', c2: '#7dd3fc', c3: '#e0f2fe' },
-  '餵雪莓！': { label: '雪莓果', wiki: 'Berry', kind: 'berry', c1: '#2563eb', c2: '#60a5fa', c3: '#4ade80' },
-  '餵椰子！': { label: '椰子', wiki: 'Coconut', kind: 'coconut', c1: '#78350f', c2: '#a16207', c3: '#ffffff' },
-  '餵芒果！': { label: '芒果', wiki: 'Mango', kind: 'mango', c1: '#f97316', c2: '#facc15', c3: '#ef4444' },
-  '餵星塵糖！': { label: '星塵糖', wiki: 'Candy', kind: 'candy', c1: '#9333ea', c2: '#e879f9', c3: '#fef08a' },
-  '餵月亮餅！': { label: '月亮餅', wiki: 'Cake', kind: 'cake', c1: '#ca8a04', c2: '#fde047', c3: '#fef9c3' }
+  '肉類 (大塊肉/小塊肉/牛排)': { wiki: 'Meat', kind: 'meat', c1: '#b45309', c2: '#fb923c', c3: '#fef3c7' },
+  '胡蘿蔔/蘋果/蘋果派': { wiki: 'Carrot', kind: 'carrot', c1: '#ea580c', c2: '#fb923c', c3: '#22c55e' },
+  '蟲蟲/甲蟲/蟲餅乾': { wiki: 'Beetle', kind: 'bug', c1: '#15803d', c2: '#a855f7', c3: '#bef264' },
+  '無特定食物 (混合/一般)': { wiki: '', kind: 'leaf', c1: '#16a34a', c2: '#4ade80', c3: '#dcfce7' },
+  '海鮮/貝類/烤海鮮': { wiki: 'Seafood', kind: 'seafood', c1: '#e11d48', c2: '#fb7185', c3: '#38bdf8' },
+  '海藻/海藻沙拉': { wiki: 'Seaweed', kind: 'kelp', c1: '#0d9488', c2: '#2dd4bf', c3: '#99f6e4' },
+  '蝦米/浮游生物/浮游餃': { wiki: 'Plankton', kind: 'plankton', c1: '#eab308', c2: '#fef08a', c3: '#38bdf8' },
+  '飛天雞肉/雞排': { wiki: 'Chicken', kind: 'chicken', c1: '#d97706', c2: '#fef3c7', c3: '#f59e0b' },
+  '玉米/櫻桃/玉米片': { wiki: 'Corn', kind: 'corn', c1: '#eab308', c2: '#fde047', c3: '#4ade80' },
+  '糖漿/蜂蜜糖漿/花朵糖': { wiki: 'Syrup', kind: 'syrup', c1: '#f59e0b', c2: '#fef08a', c3: '#b45309' },
+  '北京烤鴨/叉燒肉/包子': { wiki: 'Meat', kind: 'meat', c1: '#dc2626', c2: '#f87171', c3: '#fde68a' },
+  '柿子/石榴/摩摩喳喳': { wiki: 'Berry', kind: 'berry', c1: '#ea580c', c2: '#fb923c', c3: '#16a34a' },
+  '竹草/芝麻葉/竹葉糕': { wiki: 'Bamboo', kind: 'kelp', c1: '#15803d', c2: '#4ade80', c3: '#bbf7d0' },
+  '冷凍肉/罐頭肉/燉牛肉': { wiki: 'Meat', kind: 'meat', c1: '#0284c7', c2: '#7dd3fc', c3: '#e0f2fe' },
+  '鮭魚卵/北方海鮮/布林餅': { wiki: 'Seafood', kind: 'seafood', c1: '#0ea5e9', c2: '#bae6fd', c3: '#f97316' },
+  '紅莓/甜菜/羅宋湯/莓果茶': { wiki: 'Berry', kind: 'berry', c1: '#2563eb', c2: '#60a5fa', c3: '#4ade80' },
+  '星塵特調/基因培育食物': { wiki: 'Candy', kind: 'candy', c1: '#9333ea', c2: '#e879f9', c3: '#fef08a' }
 };
 
-// Pixel-art food sprite matching the Paradise hunt/feeding pixel art style
 function buildPixelFoodSvg(foodText) {
   const m = FOOD_META[foodText] || { kind: 'berry', c1: '#ea580c', c2: '#fb923c', c3: '#22c55e' };
   const dark = '#2d2638';
-
   if (m.kind === 'meat' || m.kind === 'chicken') {
     return `
       <svg viewBox="0 0 20 20" width="100%" height="100%" shape-rendering="crispEdges">
@@ -998,7 +1171,7 @@ function buildPixelFoodSvg(foodText) {
 }
 
 function renderFoodVisualIconHtml(foodText, size = 46) {
-  const m = FOOD_META[foodText] || { label: foodText, wiki: '' };
+  const m = FOOD_META[foodText] || { wiki: '' };
   const wikiUrl = m.wiki ? imgCache[m.wiki] : '';
   const pixelSvg = buildPixelFoodSvg(foodText);
 
@@ -1019,183 +1192,162 @@ function renderFoodVisualIconHtml(foodText, size = 46) {
 }
 
 function renderFoodBadgeHtml(foodText) {
-  const m = FOOD_META[foodText] || { label: foodText };
   return `<span class="food-pill">${foodText}</span>`;
 }
 
 const SHELLS = [
-  { id: 'land', name: '粉紅陸地機', color: '#ec4899', cell: '陸地細胞（在陸地場景停留超過 15 分鐘 ×4）', baby: '陸地 Baby', babyWiki: 'Rikukids', shape: 'ears', palette: ['#f472b6', '#fce7f3', '#db2777'] },
-  { id: 'ocean', name: '藍色海洋機', color: '#0ea5e9', cell: '海洋細胞（在海洋場景停留超過 15 分鐘 ×4）', baby: '海洋 Baby', babyWiki: 'Mizukids', shape: 'fin', palette: ['#38bdf8', '#e0f2fe', '#0284c7'] },
-  { id: 'sky', name: '紫色天空機', color: '#8b5cf6', cell: '天空細胞（在天空場景停留超過 15 分鐘 ×4）', baby: '天空 Baby', babyWiki: 'Sorakids', shape: 'wing', palette: ['#a78bfa', '#ede9fe', '#7c3aed'] },
-  { id: 'forest', name: '翡翠森林機', color: '#10b981', cell: '森林細胞（在森林場景停留超過 15 分鐘 ×4）', baby: '森林 Baby', babyWiki: 'Morikids', shape: 'leaf', palette: ['#34d399', '#d1fae5', '#059669'] },
-  { id: 'glacier', name: '白色冰川機', color: '#06b6d4', cell: '冰川細胞（在極地冰原停留超過 15 分鐘 ×4）', baby: '冰川 Baby', babyWiki: 'Hyogakids', shape: 'crown', palette: ['#22d3ee', '#cffafe', '#0891b2'] },
-  { id: 'tropical', name: '橘色熱帶機', color: '#f97316', cell: '熱帶細胞（在南國沙灘停留超過 15 分鐘 ×4）', baby: '熱帶 Baby', babyWiki: 'Nangokukids', shape: 'flower', palette: ['#fb923c', '#ffedd5', '#ea580c'] },
-  { id: 'cosmos', name: '霓虹宇宙機', color: '#6366f1', cell: '宇宙細胞（在星空軌道停留超過 15 分鐘 ×4）', baby: '宇宙 Baby', babyWiki: 'Uchukids', shape: 'star', palette: ['#818cf8', '#e0e7ff', '#4f46e5'] }
+  { id: 'land', name: '粉紅陸地機 (Pink Land)', color: '#ec4899', cell: '陸地細胞（在陸地場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Land Kid (陸地兒童)', babyWiki: 'Rikukids', shape: 'ears', palette: ['#f472b6', '#fce7f3', '#db2777'] },
+  { id: 'ocean', name: '藍色海洋機 (Blue Water)', color: '#0ea5e9', cell: '海洋細胞（在海洋場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Water Kid (海洋兒童)', babyWiki: 'Mizukids', shape: 'fin', palette: ['#38bdf8', '#e0f2fe', '#0284c7'] },
+  { id: 'sky', name: '紫色天空機 (Purple Sky)', color: '#8b5cf6', cell: '天空細胞（在天空場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Sky Kid (天空兒童)', babyWiki: 'Sorakids', shape: 'wing', palette: ['#a78bfa', '#ede9fe', '#7c3aed'] },
+  { id: 'forest', name: '翡翠森林機 (Jade Forest)', color: '#10b981', cell: '森林細胞（在森林場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Forest Kid (森林兒童)', babyWiki: 'Morikids', shape: 'leaf', palette: ['#34d399', '#d1fae5', '#059669'] },
+  { id: 'glacier', name: '白色冰川機 (White Glacier)', color: '#06b6d4', cell: '冰川細胞（在冰原場景每 15 分鐘 1 顆，集滿 4 顆進化）', baby: 'Frozen Kid (冰川兒童)', babyWiki: 'Hyogakids', shape: 'crown', palette: ['#22d3ee', '#cffafe', '#0891b2'] },
+  { id: 'cosmos', name: '霓虹宇宙機 (Neon Planets)', color: '#6366f1', cell: '2026.11 新機型（Cosmic Planet / 基因與星球培育實測中）', baby: 'Cosmic Kid (宇宙兒童)', babyWiki: 'Uchukids', shape: 'star', palette: ['#818cf8', '#e0e7ff', '#4f46e5'] }
 ];
 
 const BRANCHES = [
-  // LAND
-  ['land', '吼吼青年', 'Gaaoyoung', '餵肉！', [
-    ['land_1', '喵嗚吉', 'Meowtchi', '0', 'ears'],
-    ['land_2', '布丁吉', 'Pochitchi', '0-1', 'ears'],
-    ['land_3', '熊麥斯', 'Gumax', '2-5', 'round'],
-    ['land_4', '拉奇吉', 'Ratchi', '6+', 'ears'],
-    ['land_5', '角龍吉', 'Chodracotchi', 'secret', 'horn']
+  ['land', 'Roar Young (吼吼青年)', 'Gaaoyoung', '肉類 (大塊肉/小塊肉/牛排)', [
+    ['land_1', 'Meowtchi (喵嗚吉)', 'Meowtchi', '0', 'ears'],
+    ['land_2', 'Pochitchi (布丁吉)', 'Pochitchi', '0-1', 'ears'],
+    ['land_3', 'Gumax (熊麥斯)', 'Gumax', '2-5', 'round'],
+    ['land_4', 'Ratchi (拉奇吉)', 'Ratchi', '6+', 'ears'],
+    ['land_5', 'Chodracotchi (角龍吉)', 'Chodracotchi', 'secret', 'horn']
   ]],
-  ['land', '學步青年', 'Techiyoung', '餵胡蘿蔔！', [
-    ['land_6', '麻美吉', 'Mametchi', '0', 'ears'],
-    ['land_7', '美美吉', 'Mimitchi', '0-1', 'ears'],
-    ['land_8', '天竺鼠吉', 'Morumotchi', '2-5', 'round'],
-    ['land_9', '綿羊吉', 'Sheeptchi', '6+', 'cloud'],
-    ['land_10', '角龍吉(胡蘿蔔)', 'Chodracotchi', 'secret', 'horn']
+  ['land', 'Toddle Young (學步青年)', 'Techiyoung', '胡蘿蔔/蘋果/蘋果派', [
+    ['land_6', 'Mametchi (麻美吉)', 'Mametchi', '0', 'ears'],
+    ['land_7', 'Mimitchi (美美吉)', 'Mimitchi', '0-1', 'ears'],
+    ['land_8', 'Molmotchi (天竺鼠吉)', 'Molmotchi', '2-5', 'round'],
+    ['land_9', 'Sheeptchi (綿羊吉)', 'Sheeptchi', '6+', 'cloud'],
+    ['land_10', 'Chodracotchi (角龍吉·胡蘿蔔)', 'Chodracotchi', 'secret', 'horn']
   ]],
-  ['land', '滑行青年', 'Nyoloyoung', '餵甲蟲！', [
-    ['land_11', '豹紋守宮吉', 'Leopatchi', '0', 'horn'],
-    ['land_12', '背鰭龍吉', 'Sebiretchi', '0-1', 'horn'],
-    ['land_13', '蜥蜴吉', 'Elizardotchi', '2-5', 'horn'],
-    ['land_14', '蛇蛇吉', 'Hebitchi', '6+', 'round'],
-    ['land_15', '角龍吉(甲蟲)', 'Chodracotchi', 'secret', 'horn']
+  ['land', 'Lick Young (滑行青年)', 'Nyoloyoung', '蟲蟲/甲蟲/蟲餅乾', [
+    ['land_11', 'Leopatchi (豹紋守宮吉)', 'Leopatchi', '0', 'horn'],
+    ['land_12', 'Sebiretchi (背鰭龍吉)', 'Sebiretchi', '0-1', 'horn'],
+    ['land_13', 'Elizardotchi (蜥蜴吉)', 'Elizardotchi', '2-5', 'horn'],
+    ['land_14', 'Heavytchi (蛇蛇吉)', 'Hebitchi', '6+', 'round'],
+    ['land_15', 'Chodracotchi (角龍吉·蟲蟲)', 'Chodracotchi', 'secret', 'horn']
   ]],
-  ['land', '嫩芽青年', 'Sukusukuyoung', '無特定食物', [
-    ['land_16', '花花吉', 'Flowertchi', '0', 'flower'],
-    ['land_17', '花苞吉', 'Potsunentchi', '0-1', 'flower'],
-    ['land_18', '仙人掌吉', 'Tastastchi', '2-5', 'leaf'],
-    ['land_19', '灌木吉', 'Shigemisan', '6+', 'cloud']
-  ]],
-
-  // OCEAN
-  ['ocean', '噴水青年', 'Pukayoung', '餵海鮮！', [
-    ['ocean_1', '海豚吉', 'Irukatchi', '0', 'fin'],
-    ['ocean_2', '海龜吉', 'Kametchi', '0-1', 'round'],
-    ['ocean_3', '鯨魚吉', 'Kujiratchi', '2-5', 'fin'],
-    ['ocean_4', '鯢魚吉', 'Uruotchi', '6+', 'fin'],
-    ['ocean_5', '人魚吉', 'Mamarintchi', 'secret', 'crown']
-  ]],
-  ['ocean', '跳躍青年', 'Pyonyoung', '餵海藻！', [
-    ['ocean_6', '六角恐龍吉', 'Axolopatchi', '0', 'flower'],
-    ['ocean_7', '蠑螈吉', 'Imoritchi', '0-1', 'fin'],
-    ['ocean_8', '青蛙吉', 'Kawazutchi', '2-5', 'round'],
-    ['ocean_9', '河狸吉', 'Beavertchi', '6+', 'ears'],
-    ['ocean_10', '人魚吉(海藻)', 'Mamarintchi', 'secret', 'crown']
-  ]],
-  ['ocean', '拍鰭青年', 'Patayoung', '餵浮游生物！', [
-    ['ocean_11', '海馬吉', 'Tatsutchi', '0', 'horn'],
-    ['ocean_12', '鯊魚吉', 'Sharktchi', '0-1', 'fin'],
-    ['ocean_13', '鮟鱇吉', 'Ankotchi', '2-5', 'fin'],
-    ['ocean_14', '翻車魚吉', 'Otototchi', '6+', 'fin'],
-    ['ocean_15', '人魚吉(浮游)', 'Mamarintchi', 'secret', 'crown']
-  ]],
-  ['ocean', '漂浮青年', 'Fuwayoung', '無特定食物', [
-    ['ocean_16', '水母吉', 'Kuragetchi', '0', 'cloud'],
-    ['ocean_17', '扁面蛸吉', 'Mendakotchi', '0-1', 'round'],
-    ['ocean_18', '海天使吉', 'Amefuratchi', '2-5', 'wing'],
-    ['ocean_19', '大王具足蟲吉', 'Gusokutchi', '6+', 'round']
+  ['land', 'Sprout Young (嫩芽青年)', 'Sukusukuyoung', '無特定食物 (混合/一般)', [
+    ['land_16', 'Violetchi (花花吉)', 'Flowertchi', '0', 'flower'],
+    ['land_17', 'Potsunentchi (花苞吉)', 'Potsunentchi', '0-1', 'flower'],
+    ['land_18', 'Tustustchi (仙人掌吉)', 'Tastastchi', '2-5', 'leaf'],
+    ['land_19', 'Shigemi-san (灌木吉)', 'Shigemisan', '6+', 'cloud']
   ]],
 
-  // SKY
-  ['sky', '振翅青年', 'Habatayoung', '餵雞肉！', [
-    ['sky_1', '貓頭鷹吉', 'Hohotchi', '0', 'wing'],
-    ['sky_2', '飛鼠吉', 'Mongatchi', '0-1', 'ears'],
-    ['sky_3', '老鷹吉', 'Eagletchi', '2-5', 'wing'],
-    ['sky_4', '蝙蝠吉', 'Batchi', '6+', 'wing'],
-    ['sky_5', '獨角獸吉', 'Yayacorntchi', 'secret', 'horn']
+  ['ocean', 'Glide Young (滑行青年)', 'Pukayoung', '海鮮/貝類/烤海鮮', [
+    ['ocean_1', 'Irukatchi (海豚吉)', 'Irukatchi', '0', 'fin'],
+    ['ocean_2', 'Kametchi (海龜吉)', 'Kametchi', '0-1', 'round'],
+    ['ocean_3', 'Kujiratchi (鯨魚吉)', 'Kujiratchi', '2-5', 'fin'],
+    ['ocean_4', 'Uruotchi (鯢魚吉)', 'Uruotchi', '6+', 'fin'],
+    ['ocean_5', 'Mermarintchi (人魚吉)', 'Mamarintchi', 'secret', 'crown']
   ]],
-  ['sky', '啾啾青年', 'Piyoyoung', '餵玉米！', [
-    ['sky_6', '孔雀吉', 'Peacotchi', '0', 'crown'],
-    ['sky_7', '玄鳳鸚鵡吉', 'Batatchi', '0-1', 'wing'],
-    ['sky_8', '大嘴吉', 'Kuchipatchi', '2-5', 'round'],
-    ['sky_9', '奇異鳥吉', 'Kiwitchi', '6+', 'wing'],
-    ['sky_10', '獨角獸吉(玉米)', 'Yayacorntchi', 'secret', 'horn']
+  ['ocean', 'Leap Young (跳躍青年)', 'Pyonyoung', '海藻/海藻沙拉', [
+    ['ocean_6', 'Axolopatchi (六角恐龍吉)', 'Axolopatchi', '0', 'flower'],
+    ['ocean_7', 'Imoritchi (蠑螈吉)', 'Imoritchi', '0-1', 'fin'],
+    ['ocean_8', 'Kawazutchi (青蛙吉)', 'Kawazutchi', '2-5', 'round'],
+    ['ocean_9', 'Beavertchi (河狸吉)', 'Beavertchi', '6+', 'ears'],
+    ['ocean_10', 'Mermarintchi (人魚吉·海藻)', 'Mamarintchi', 'secret', 'crown']
   ]],
-  ['sky', '嗡嗡青年', 'Bunbunyoung', '餵糖漿！', [
-    ['sky_11', '蝴蝶吉', 'Papillotchi', '0', 'wing'],
-    ['sky_12', '獨角仙吉', 'Kabutotchi', '0-1', 'horn'],
-    ['sky_13', '瓢蟲吉', 'Tentotchi', '2-5', 'round'],
-    ['sky_14', '蜜蜂吉', 'Hachitchi', '6+', 'wing'],
-    ['sky_15', '獨角獸吉(糖漿)', 'Yayacorntchi', 'secret', 'horn']
+  ['ocean', 'Paddle Young (划水青年)', 'Patayoung', '蝦米/浮游生物/浮游餃', [
+    ['ocean_11', 'Tachutchi (海馬吉)', 'Tatsutchi', '0', 'horn'],
+    ['ocean_12', 'Sharktchi (鯊魚吉)', 'Sharktchi', '0-1', 'fin'],
+    ['ocean_13', 'Ankotchi (鮟鱇吉)', 'Ankotchi', '2-5', 'fin'],
+    ['ocean_14', 'Otototchi (翻車魚吉)', 'Otototchi', '6+', 'fin'],
+    ['ocean_15', 'Mermarintchi (人魚吉·浮游)', 'Mamarintchi', 'secret', 'crown']
   ]],
-  ['sky', '硬邦邦青年', 'Kachiyoung', '無特定食物', [
-    ['sky_16', '寶石兔吉', 'Gemtchi', '0', 'star'],
-    ['sky_17', '礦石吉', 'Oretatchi', '0-1', 'star'],
-    ['sky_18', '石頭吉', 'Ishikorotchi', '2-5', 'round'],
-    ['sky_19', '岩漿吉', 'Magmatchi', '6+', 'cloud']
-  ]],
-
-  // FOREST
-  ['forest', '森之吼吼青年', 'Morigaaoyoung', '餵森林肉！', [
-    ['forest_1', '森梟吉', 'Hohotchi', '0', 'wing'],
-    ['forest_2', '狐狸吉', 'Konkotchi', '0-1', 'ears'],
-    ['forest_3', '老虎吉', 'Taigaotchi', '2-5', 'ears'],
-    ['forest_4', '狸貓吉', 'Tanukitchi', '6+', 'ears'],
-    ['forest_5', '森龍吉', 'Tatsutchi', 'secret', 'horn']
-  ]],
-  ['forest', '森之學步青年', 'Moritechiyoung', '餵野果！', [
-    ['forest_6', '小熊貓吉', 'Lesserpantchi', '0', 'ears'],
-    ['forest_7', '梅花鹿吉', 'Kanokotchi', '0-1', 'horn'],
-    ['forest_8', '水牛吉', 'Suigyutchi', '2-5', 'horn'],
-    ['forest_9', '熊貓吉', 'Pandatchi', '6+', 'ears'],
-    ['forest_10', '森龍吉(野果)', 'Tatsutchi', 'secret', 'horn']
-  ]],
-  ['forest', '森之啾啾青年', 'Moripiyoyoung', '餵竹筍！', [
-    ['forest_11', '喜鵲吉', 'Kasasagitchi', '0', 'wing'],
-    ['forest_12', '朱鷺吉', 'Tokipatchi', '0-1', 'wing'],
-    ['forest_13', '森大嘴吉', 'Kuchipatchi', '2-5', 'round'],
-    ['forest_14', '麻雀吉', 'Sparrotchi', '6+', 'wing'],
-    ['forest_15', '森龍吉(竹筍)', 'Tatsutchi', 'secret', 'horn']
-  ]],
-  ['forest', '森之嫩芽青年', 'Morisukusukuyoung', '無特定食物', [
-    ['forest_16', '香菇吉', 'Shiitaketchi', '0', 'cloud'],
-    ['forest_17', '水蜜桃吉', 'Peachtchi', '0-1', 'round'],
-    ['forest_18', '堅果吉', 'Nuttchi', '2-5', 'round'],
-    ['forest_19', '白蘿蔔吉', 'Radishtchi', '6+', 'leaf']
+  ['ocean', 'Float Young (漂浮青年)', 'Fuwayoung', '無特定食物 (混合/一般)', [
+    ['ocean_16', 'Kuraratchi (水母吉)', 'Kuragetchi', '0', 'cloud'],
+    ['ocean_17', 'Mendakotchi (扁面蛸吉)', 'Mendakotchi', '0-1', 'round'],
+    ['ocean_18', 'Amefuratchi (海天使吉)', 'Amefuratchi', '2-5', 'wing'],
+    ['ocean_19', 'Gusokutchi (大王具足蟲吉)', 'Gusokutchi', '6+', 'round']
   ]],
 
-  // GLACIER
-  ['glacier', '雪原青年', 'Hyogayoung', '餵冰魚！', [
-    ['glacier_1', '白熊吉', 'Shirokumatchi', '0', 'ears'],
-    ['glacier_2', '企鵝吉', 'Penguintchi', '0-1', 'wing'],
-    ['glacier_3', '海豹吉', 'Azarashitchi', '2-5', 'fin'],
-    ['glacier_4', '海象吉', 'Seiuchitchi', '6+', 'fin'],
-    ['glacier_5', '冰晶鳳凰吉', 'Phoenixtchi', 'secret', 'crown']
+  ['sky', 'Flap Young (振翅青年)', 'Habatayoung', '飛天雞肉/雞排', [
+    ['sky_1', 'Hohotchi (貓頭鷹吉)', 'Hohotchi', '0', 'wing'],
+    ['sky_2', 'Mongatchi (飛鼠吉)', 'Mongatchi', '0-1', 'ears'],
+    ['sky_3', 'Eagletchi (老鷹吉)', 'Eagletchi', '2-5', 'wing'],
+    ['sky_4', 'Batchi (蝙蝠吉)', 'Batchi', '6+', 'wing'],
+    ['sky_5', 'Yayacorntchi (獨角獸吉)', 'Yayacorntchi', 'secret', 'horn']
   ]],
-  ['glacier', '極光青年', 'Aurorayoung', '餵雪莓！', [
-    ['glacier_6', '雪兔吉', 'Yukiusatchi', '0', 'ears'],
-    ['glacier_7', '北極狐吉', 'Kitsunetchi', '0-1', 'ears'],
-    ['glacier_8', '馴鹿吉', 'Tonakaitchi', '2-5', 'horn'],
-    ['glacier_9', '雪怪吉', 'Yetitchi', '6+', 'cloud'],
-    ['glacier_10', '冰晶鳳凰吉(雪莓)', 'Phoenixtchi', 'secret', 'crown']
+  ['sky', 'Chirp Young (啾啾青年)', 'Piyoyoung', '玉米/櫻桃/玉米片', [
+    ['sky_6', 'Peacotchi (孔雀吉)', 'Peacotchi', '0', 'crown'],
+    ['sky_7', 'Batatchi (玄鳳鸚鵡吉)', 'Batatchi', '0-1', 'wing'],
+    ['sky_8', 'Kuchipatchi (大嘴吉)', 'Kuchipatchi', '2-5', 'round'],
+    ['sky_9', 'Kiwitchi (奇異鳥吉)', 'Kiwitchi', '6+', 'wing'],
+    ['sky_10', 'Yayacorntchi (獨角獸吉·玉米)', 'Yayacorntchi', 'secret', 'horn']
   ]],
-
-  // TROPICAL
-  ['tropical', '浪花青年', 'Namiyoung', '餵椰子！', [
-    ['tropical_1', '扶桑花吉', 'Hibiscustchi', '0', 'flower'],
-    ['tropical_2', '鳳梨吉', 'Painatchi', '0-1', 'crown'],
-    ['tropical_3', '寄居蟹吉', 'Yadokaritchi', '2-5', 'round'],
-    ['tropical_4', '椰子蟹吉', 'Yashiganitchi', '6+', 'round'],
-    ['tropical_5', '太陽神鳥吉', 'Taiyotchi', 'secret', 'star']
+  ['sky', 'Bumble Young (嗡嗡青年)', 'Bunbunyoung', '糖漿/蜂蜜糖漿/花朵糖', [
+    ['sky_11', 'Papillotchi (蝴蝶吉)', 'Papillotchi', '0', 'wing'],
+    ['sky_12', 'Kabutotchi (獨角仙吉)', 'Kabutotchi', '0-1', 'horn'],
+    ['sky_13', 'Tentotchi (瓢蟲吉)', 'Tentotchi', '2-5', 'round'],
+    ['sky_14', 'Hachitchi (蜜蜂吉)', 'Hachitchi', '6+', 'wing'],
+    ['sky_15', 'Yayacorntchi (獨角獸吉·糖漿)', 'Yayacorntchi', 'secret', 'horn']
   ]],
-  ['tropical', '豔陽青年', 'Taiyoyoung', '餵芒果！', [
-    ['tropical_6', '大嘴鳥吉', 'Ohashitchi', '0', 'wing'],
-    ['tropical_7', '變色龍吉', 'Chameleotchi', '0-1', 'horn'],
-    ['tropical_8', '水豚吉', 'Capybaratchi', '2-5', 'round'],
-    ['tropical_9', '樹懶吉', 'Namakemonotchi', '6+', 'cloud'],
-    ['tropical_10', '太陽神鳥吉(芒果)', 'Taiyotchi', 'secret', 'star']
+  ['sky', 'Rocky Young (硬邦邦青年)', 'Kachiyoung', '無特定食物 (混合/一般)', [
+    ['sky_16', 'Gemtchi (寶石兔吉)', 'Gemtchi', '0', 'star'],
+    ['sky_17', 'Oretatchi (礦石吉)', 'Oretatchi', '0-1', 'star'],
+    ['sky_18', 'Ishikorotchi (石頭吉)', 'Ishikorotchi', '2-5', 'round'],
+    ['sky_19', 'Magmatchi (岩漿吉)', 'Magmatchi', '6+', 'cloud']
   ]],
 
-  // COSMOS
-  ['cosmos', '星軌青年', 'Hoshiyoung', '餵星塵糖！', [
-    ['cosmos_1', '星空兔吉', 'Hoshiusatchi', '0', 'ears'],
-    ['cosmos_2', '太空貓吉', 'Uchunyantchi', '0-1', 'ears'],
-    ['cosmos_3', '外星人吉', 'Uchujintchi', '2-5', 'horn'],
-    ['cosmos_4', '隕石吉', 'Insekitchi', '6+', 'round'],
-    ['cosmos_5', '銀河女神吉', 'Gingatenshitchi', 'secret', 'star']
+  ['forest', 'Roar Young (森之吼吼青年)', 'Morigaaoyoung', '北京烤鴨/叉燒肉/包子', [
+    ['forest_1', 'Forest Horhotchi (森梟吉)', 'Hohotchi', '0', 'wing'],
+    ['forest_2', 'Konkotchi (狐狸吉)', 'Konkotchi', '0-1', 'ears'],
+    ['forest_3', 'Tigaotchi (老虎吉)', 'Taigaotchi', '2-5', 'ears'],
+    ['forest_4', 'Tanoontchi (狸貓吉)', 'Tanukitchi', '6+', 'ears'],
+    ['forest_5', 'Tatsutchi (森龍吉)', 'Tatsutchi', 'secret', 'horn']
   ]],
-  ['cosmos', '銀河青年', 'Gingayoung', '餵月亮餅！', [
-    ['cosmos_6', '土星吉', 'Doseitchi', '0', 'star'],
-    ['cosmos_7', '彗星吉', 'Suiseitchi', '0-1', 'star'],
-    ['cosmos_8', '黑洞吉', 'Blackholetchi', '2-5', 'round'],
-    ['cosmos_9', '機器人吉', 'Robomechatchi', '6+', 'horn'],
-    ['cosmos_10', '銀河女神吉(月餅)', 'Gingatenshitchi', 'secret', 'star']
+  ['forest', 'Toddle Young (森之學步青年)', 'Moritechiyoung', '竹草/芝麻葉/竹葉糕', [
+    ['forest_6', 'Lessapantchi (小熊貓吉)', 'Lesserpantchi', '0', 'ears'],
+    ['forest_7', 'Kanokotchi (梅花鹿吉)', 'Kanokotchi', '0-1', 'horn'],
+    ['forest_8', 'Suigyutchi (水牛吉)', 'Suigyutchi', '2-5', 'horn'],
+    ['forest_9', 'Panbootchi (熊貓吉)', 'Pandatchi', '6+', 'ears'],
+    ['forest_10', 'Tatsutchi (森龍吉·竹草)', 'Tatsutchi', 'secret', 'horn']
+  ]],
+  ['forest', 'Chirp Young (森之啾啾青年)', 'Moripiyoyoung', '柿子/石榴/摩摩喳喳', [
+    ['forest_11', 'Kachitchi (喜鵲吉)', 'Kasasagitchi', '0', 'wing'],
+    ['forest_12', 'Tokipatchi (朱鷺吉)', 'Tokipatchi', '0-1', 'wing'],
+    ['forest_13', 'Kuchipatchi (森大嘴吉)', 'Kuchipatchi', '2-5', 'round'],
+    ['forest_14', 'Sparrotchi (麻雀吉)', 'Sparrotchi', '6+', 'wing'],
+    ['forest_15', 'Tatsutchi (森龍吉·柿子)', 'Tatsutchi', 'secret', 'horn']
+  ]],
+  ['forest', 'Sprout Young (森之嫩芽青年)', 'Morisukusukuyoung', '無特定食物 (混合/一般)', [
+    ['forest_16', 'Shiitaketchi (香菇吉)', 'Shiitaketchi', '0', 'cloud'],
+    ['forest_17', 'Peachtchi (水蜜桃吉)', 'Peachtchi', '0-1', 'round'],
+    ['forest_18', 'Nappatchi (堅果吉)', 'Nuttchi', '2-5', 'round'],
+    ['forest_19', 'Rushraditchi (白蘿蔔吉)', 'Radishtchi', '6+', 'leaf']
+  ]],
+
+  ['glacier', 'Roar Young (冰原吼吼青年)', 'Hyogayoung', '冷凍肉/罐頭肉/燉牛肉', [
+    ['glacier_1', 'Okojotchi (白貂吉)', 'Shirokumatchi', '0', 'ears'],
+    ['glacier_2', 'Wolftchi (冰原狼吉)', 'Wolftchi', '0-1', 'ears'],
+    ['glacier_3', 'Polakumatchi (紫熊吉)', 'Polakumatchi', '2-5', 'round'],
+    ['glacier_4', 'Azaratchi (冰原海豹吉)', 'Azarashitchi', '6+', 'fin'],
+    ['glacier_5', 'Hobohorntchi (獨角鯨吉)', 'Phoenixtchi', 'secret', 'crown']
+  ]],
+  ['glacier', 'Glide Young (冰原滑行青年)', 'Aurorayoung', '鮭魚卵/北方海鮮/布林餅', [
+    ['glacier_6', 'Icy Irukatchi (冰海豚吉)', 'Irukatchi', '0', 'fin'],
+    ['glacier_7', 'Ginjirotchi (銀吉)', 'Ginjirotchi', '0-1', 'round'],
+    ['glacier_8', 'Rakkotchi (水獺吉)', 'Rakkotchi', '2-5', 'fin'],
+    ['glacier_9', 'Hoppentchi (企鵝吉)', 'Penguintchi', '6+', 'wing'],
+    ['glacier_10', 'Hobohorntchi (獨角鯨吉·海鮮)', 'Phoenixtchi', 'secret', 'crown']
+  ]],
+  ['glacier', 'Toddle Young (冰原學步青年)', 'Hyogatoddle', '紅莓/甜菜/羅宋湯/莓果茶', [
+    ['glacier_11', 'Lemmingtchi (旅鼠吉)', 'Mametchi', '0', 'ears'],
+    ['glacier_12', 'Moosetchi (駝鹿吉)', 'Tonakaitchi', '0-1', 'horn'],
+    ['glacier_13', 'Raichotchi (雷鳥吉)', 'Raichotchi', '2-5', 'wing'],
+    ['glacier_14', 'Yukiusatchi (雪兔吉)', 'Yukiusatchi', '6+', 'ears'],
+    ['glacier_15', 'Hobohorntchi (獨角鯨吉·莓果)', 'Phoenixtchi', 'secret', 'crown']
+  ]],
+  ['glacier', 'Float Young (冰原漂浮青年)', 'Hyogafloat', '無特定食物 (混合/一般)', [
+    ['glacier_16', 'Nerinetchi (粉晶吉)', 'Nerinetchi', '0', 'star'],
+    ['glacier_17', 'Dangouotchi (紅丸吉)', 'Dangouotchi', '0-1', 'round'],
+    ['glacier_18', 'Yaytytchi (霜怪吉)', 'Yetitchi', '2-5', 'cloud'],
+    ['glacier_19', 'Yukiraratchi (雪花吉)', 'Yukiraratchi', '6+', 'star']
+  ]],
+
+  ['cosmos', 'Cosmic Young A (星系培育中)', 'Hoshiyoung', '星塵特調/基因培育食物', [
+    ['cosmos_1', 'Cosmitchi (宇宙吉)', 'Hoshiusatchi', '0', 'star'],
+    ['cosmos_2', 'Zatchi (薩吉·基因培育)', 'Uchujintchi', 'secret', 'horn']
   ]]
 ];
 
@@ -1224,15 +1376,15 @@ BRANCHES.forEach(([shellId, teenName, teenWiki, food, adults]) => {
 
 ALL_CHARACTERS.push({
   id: 'giant_baby',
-  name: '巨型 Baby (停止生長)',
+  name: 'Bbmarutchi (巨型 Baby 停止生長)',
   wikiName: 'Babymarutchi',
   shellId: 'land',
   shellName: '全機型共通特殊進化',
   shellColor: '#f59e0b',
   palette: ['#facc15', '#fef9c3', '#eab308'],
-  cell: 'Baby 期 4 小時內「未長出 4 個相同場景細胞」（需在各場景間頻繁移動）',
-  baby: '蛋蛋 Baby',
-  teenName: '直接定型（不進入青年期）',
+  cell: 'Baby 期未在 4 小時內集滿 4 個相同環境細胞，或錯過進化提示',
+  baby: 'Babymarutchi',
+  teenName: '直接定型（可快速累積星球等級，但無法繁殖）',
   teenWiki: 'Babymarutchi',
   food: '無特定食物',
   care: 'special',
@@ -1240,8 +1392,8 @@ ALL_CHARACTERS.push({
 });
 
 // ==================== 2. STATE & LOCALSTORAGE ====================
-const STORAGE_KEY = 'tama_paradise_state_v3';
-const IMG_CACHE_KEY = 'tama_img_cache_v5';
+const STORAGE_KEY = 'tama_paradise_state_v4';
+const IMG_CACHE_KEY = 'tama_img_cache_v7';
 
 let state = {
   owned: [],
@@ -1283,7 +1435,7 @@ function saveState(markUnsaved = true) {
   updateHeaderStats();
 }
 
-// ==================== 3. WIKI FETCH + FACELESS TAMA-DEVICE SHELL ====================
+// ==================== 3. WIKI FETCH + MAMETCHI CUTOUT + FACELESS SHELL ====================
 function isValidWikiArtworkUrl(url) {
   if (!url) return false;
   const lower = url.toLowerCase();
@@ -1350,7 +1502,6 @@ function refreshOfficialImages() {
   });
 }
 
-// Faceless Tamagotchi-device shell SVG (no face/eyes/mouth inside)
 function buildFacelessDeviceSvg(seedKey, shape, palette = ['#f472b6', '#fce7f3', '#db2777']) {
   let hash = 0;
   const str = String(seedKey || 'tama');
@@ -1404,6 +1555,9 @@ function buildFacelessDeviceSvg(seedKey, shape, palette = ['#f472b6', '#fce7f3',
 
 function getArtworkByWikiKey(wikiKey, shape, palette, customUrl = '') {
   if (customUrl) return { url: customUrl, source: '我的實拍', type: 'custom' };
+  if (wikiKey === 'Mametchi' && MAMETCHI_CUTOUT_URL) {
+    return { url: MAMETCHI_CUTOUT_URL, source: '麻美吉去背', type: 'custom' };
+  }
   const wikiUrl = imgCache[wikiKey];
   if (isValidWikiArtworkUrl(wikiUrl)) {
     return { url: wikiUrl, source: '官方立繪', type: 'wiki' };
@@ -1453,7 +1607,7 @@ function formatCareLabel(care) {
   if (care === '2-5') return '2-5 失誤';
   if (care === '6+') return '6+ 失誤';
   if (care === 'secret') return '青年期與他色通訊';
-  return '4小時未集滿同細胞';
+  return '未集滿同細胞 / 錯過提示';
 }
 
 function showToast(msg) {
@@ -1471,7 +1625,7 @@ function updateHeaderStats() {
   document.getElementById('progressPill').textContent = `已收服 ${ownedCount} / ${total} (${pct}%)`;
   document.getElementById('trackerCountBadge').textContent = state.tracker.length;
   document.getElementById('myDeviceCount').textContent =
-    state.myDevices.length === SHELLS.length ? '全部7機' : `${state.myDevices.length}款機型`;
+    state.myDevices.length === SHELLS.length ? '全部6機' : `${state.myDevices.length}款機型`;
 
   const dot = document.getElementById('unsavedDot');
   const btn = document.getElementById('backupBtn');
@@ -1511,7 +1665,7 @@ function populateFilters() {
   allBtn.className = 'shell-tab active';
   allBtn.style.background = '#2d2638';
   allBtn.style.color = '#fff';
-  allBtn.textContent = '全部 7 大機型總覽';
+  allBtn.textContent = '全部機型總覽';
   allBtn.onclick = () => { uiState.overviewShell = 'all'; renderOverviewTabs(); renderOverview(); };
   tabWrap.appendChild(allBtn);
 
@@ -1570,29 +1724,29 @@ function renderFullEvolutionChart() {
     <div class="hub-center-egg">
       <div style="font-size:11px;font-weight:800;color:#7e22ce;margin-bottom:4px;">TAMAGOTCHI PARADISE</div>
       <div style="width:52px;height:52px;margin:0 auto;">${renderStageDeviceHtml('Babymarutchi', 'round', ['#f472b6', '#ffffff', '#a855f7'], 52)}</div>
-      <div style="font-weight:900;font-size:14px;margin-top:4px;">蛋蛋起點</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:2px;">停留場景超過 15 分鐘長出 4 個細胞</div>
+      <div style="font-weight:900;font-size:14px;margin-top:4px;">Babymarutchi (蛋/幼年期)</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">每 15 分鐘 1 顆環境細胞，集滿 4 顆進化為 Kid</div>
     </div>
 
-    <div class="hub-step-arrow">分流 4 大環境 Baby</div>
+    <div class="hub-step-arrow">分流各環境 Kid</div>
 
     <div class="hub-baby-grid">
       ${SHELLS.slice(0, 4).map(s => `
         <div class="hub-baby-chip" onclick="uiState.overviewShell='${s.id}';renderOverviewTabs();renderOverview();">
           <div style="width:42px;height:42px;margin:0 auto;">${renderStageDeviceHtml(s.babyWiki, s.shape, s.palette, 42)}</div>
           <div style="font-size:11px;font-weight:800;margin-top:3px;">${s.baby}</div>
-          <div style="font-size:10px;color:${s.color};font-weight:700;">${s.name.replace('機','')}</div>
+          <div style="font-size:10px;color:${s.color};font-weight:700;">${s.name.split(' ')[0]}</div>
         </div>
       `).join('')}
     </div>
 
-    <div class="hub-step-arrow">4 小時照顧失誤 / 未集滿細胞</div>
+    <div class="hub-step-arrow">未集滿 4 顆細胞 / 錯過提示</div>
 
     <div class="hub-baby-chip ${giantOwned ? 'owned' : ''}" style="width:100%;background:#fffbeb;border-color:#fcd34d;" onclick="openDetailModal('giant_baby')">
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
         <div style="width:36px;height:36px;">${renderStageDeviceHtml('Babymarutchi', 'round', ['#fde047', '#fffbeb', '#f59e0b'], 36)}</div>
         <div style="text-align:left;">
-          <div style="font-size:12px;font-weight:900;">巨型 Baby ${giantOwned ? '✓' : ''}</div>
+          <div style="font-size:12px;font-weight:900;">Bbmarutchi ${giantOwned ? '✓' : ''}</div>
           <div style="font-size:10px;color:#92400e;">停止生長分支</div>
         </div>
       </div>
@@ -1604,10 +1758,10 @@ function renderFullEvolutionChart() {
     return `
       <div class="matrix-branch-card" style="border-top:3px solid ${shell.color};">
         <div class="matrix-branch-top">
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
             ${renderFoodVisualIconHtml(food, 36)}
-            <div>
-              <div style="font-size:11px;font-weight:900;color:${shell.color};">${shell.name.replace('機','')} · ${teenName}</div>
+            <div style="min-width:0;">
+              <div style="font-size:11px;font-weight:900;color:${shell.color};">${shell.name.split(' ')[0]} · ${teenName}</div>
               ${renderFoodBadgeHtml(food)}
             </div>
           </div>
@@ -1624,7 +1778,7 @@ function renderFullEvolutionChart() {
               <div class="mini-tree-node ${isOwned ? 'owned' : ''}" onclick="openDetailModal('${c.id}')" title="${c.name}（${formatCareLabel(c.care)}）">
                 <span class="mini-cond">${c.care === 'secret' ? '通訊' : c.care}</span>
                 ${sprite}
-                <span class="mini-name">${c.name.replace(/\(.*\)/, '')}</span>
+                <span class="mini-name">${c.name.split(' ')[0]}</span>
               </div>
             `;
           }).join('')}
@@ -1676,20 +1830,20 @@ function renderOverview() {
               已收服 ${ownedInShell} / ${shellChars.length}
             </span>
           </div>
-          <div style="font-size:12px;color:var(--muted);">Baby 條件：${shell.cell}</div>
+          <div style="font-size:12px;color:var(--muted);">${shell.cell}</div>
         </div>
         <div class="tree-layout">
           <div class="baby-col">
             ${renderStageDeviceHtml(shell.babyWiki, shell.shape, shell.palette, 64)}
-            <div style="font-weight:800;font-size:14px;margin-top:6px;">${shell.baby}</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;">停留 15 分鐘<br>長出 4 個細胞</div>
+            <div style="font-weight:800;font-size:13px;margin-top:6px;">${shell.baby}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">15 分鐘/顆<br>集滿 4 顆進化</div>
           </div>
           <div class="branches-col">
             ${shellBranches.map(([, teenName, , food, adults]) => `
               <div class="branch-row">
                 <div class="teen-box">
                   ${renderFoodVisualIconHtml(food, 54)}
-                  <div style="font-weight:800;font-size:13px;margin-top:2px;">${teenName}</div>
+                  <div style="font-weight:800;font-size:12px;margin-top:2px;">${teenName}</div>
                   ${renderFoodBadgeHtml(food)}
                 </div>
                 <div class="adults-grid">
@@ -1812,24 +1966,24 @@ function renderSwipeCard() {
       <div class="stamp stamp-nope" id="stampNope">先略過</div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#f3e8ff;color:#6b21a8;">
+        <span style="font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#f3e8ff;color:#6b21a8;">
           ${c.shellName}
         </span>
-        <span style="font-size:12px;color:var(--muted);">剩餘 ${uiState.swipeDeck.length} 隻未收服</span>
+        <span style="font-size:11px;color:var(--muted);">剩餘 ${uiState.swipeDeck.length} 隻</span>
       </div>
 
-      <div style="display:flex;flex-direction:column;align-items:center;margin:8px 0;">
-        ${renderAvatarHtml(c, 134)}
-        <h2 style="margin:10px 0 2px;font-size:22px;">${c.name}</h2>
+      <div style="display:flex;flex-direction:column;align-items:center;margin:6px 0;">
+        ${renderAvatarHtml(c, 116)}
+        <h2 style="margin:8px 0 2px;font-size:19px;">${c.name}</h2>
         <div style="font-size:12px;color:var(--muted);">青年型態：${c.teenName}</div>
       </div>
 
       <div class="step-box" style="text-align:left;">
-        <div><b>1. 場景細胞：</b>${c.cell}</div>
+        <div><b>1. 環境細胞：</b>${c.cell}</div>
         <div style="margin-top:3px;"><b>2. 兒童餵食：</b>${renderFoodBadgeHtml(c.food)}</div>
         <div style="margin-top:4px;"><b>3. 青年照料：</b><span style="color:#be185d;font-weight:800;">${formatCareLabel(c.care)}</span></div>
-        ${!canUnlockSecret ? `<div style="color:#dc2626;font-size:12px;margin-top:4px;">提醒：你的機台數不足 3 色，需找朋友通訊解鎖</div>` : ''}
-        ${isTracking ? `<div style="color:#059669;font-size:12px;margin-top:4px;">已加入培育清單中</div>` : ''}
+        ${!canUnlockSecret ? `<div style="color:#dc2626;font-size:11px;margin-top:4px;">提醒：機台數不足 3 色，需找朋友通訊解鎖</div>` : ''}
+        ${isTracking ? `<div style="color:#059669;font-size:11px;margin-top:4px;">已加入培育清單中</div>` : ''}
       </div>
     </div>
   `;
@@ -1956,7 +2110,7 @@ function getCareDiagnosis(care, item) {
     return { cls: 'diag-ok', text: `已累積 ${m} 失誤，符合 6+ 失誤條件！` };
   }
   if (care === 'secret') return { cls: 'diag-wait', text: '記得在青年期與「其他 2 種顏色機台」進行通訊！' };
-  return { cls: 'diag-wait', text: 'Baby 期 4 小時內不要集滿 4 個相同細胞' };
+  return { cls: 'diag-wait', text: 'Baby 期未集滿 4 個相同環境細胞或錯過提示' };
 }
 
 function renderTracker() {
@@ -1978,24 +2132,24 @@ function renderTracker() {
     const diag = getCareDiagnosis(c.care, item);
     return `
       <div class="tracker-card">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-          <div style="display:flex;gap:12px;align-items:center;">
-            ${renderAvatarHtml(c, 68)}
-            <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div style="display:flex;gap:10px;align-items:center;min-width:0;">
+            ${renderAvatarHtml(c, 64)}
+            <div style="min-width:0;">
               <div style="font-size:11px;font-weight:700;color:var(--muted);">${c.shellName}</div>
-              <div style="font-size:17px;font-weight:800;">${c.name}</div>
+              <div style="font-size:16px;font-weight:800;">${c.name}</div>
               <div style="font-size:12px;color:#be185d;font-weight:700;">目標：${formatCareLabel(c.care)}</div>
             </div>
           </div>
-          <button class="btn btn-green" style="font-size:12px;padding:6px 10px;" onclick="completeBreeding('${c.id}')">
+          <button class="btn btn-green" style="font-size:11px;padding:6px 9px;" onclick="completeBreeding('${c.id}')">
             ✓ 養成了！
           </button>
         </div>
 
         <div class="step-box">
-          <div><b>1. 場景細胞：</b>${c.cell}</div>
+          <div><b>1. 環境細胞：</b>${c.cell}</div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-            ${renderFoodVisualIconHtml(c.food, 38)}
+            ${renderFoodVisualIconHtml(c.food, 36)}
             <div><b>2. 兒童餵食：</b>${renderFoodBadgeHtml(c.food)}（進化為 ${c.teenName}）</div>
           </div>
           <div style="margin-top:4px;"><b>3. 青年條件：</b>${formatCareLabel(c.care)}</div>
@@ -2097,9 +2251,9 @@ function renderDex() {
         <button style="position:absolute;top:8px;left:8px;border:none;background:none;font-size:16px;cursor:pointer;color:#f59e0b;"
           title="許願星置頂" onclick="toggleWish('${c.id}')">${isWish ? '★' : '☆'}</button>
         ${hasNote ? '<span style="position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;color:#6b21a8;" title="有私人筆記">筆記</span>' : ''}
-        <div style="font-size:11px;color:var(--muted);">${c.shellName.replace('機','')}</div>
-        ${renderAvatarHtml(c, 76)}
-        <div style="font-weight:800;font-size:14px;">${c.name}</div>
+        <div style="font-size:11px;color:var(--muted);">${c.shellName.split(' ')[0]}</div>
+        ${renderAvatarHtml(c, 72)}
+        <div style="font-weight:800;font-size:13px;">${c.name}</div>
         ${renderFoodBadgeHtml(c.food)}
         <div style="font-size:11px;color:#6b21a8;font-weight:700;">${formatCareLabel(c.care)}</div>
         <div class="dex-actions">
@@ -2129,10 +2283,10 @@ function openDetailModal(charId) {
     </div>
 
     <div style="display:flex;gap:14px;align-items:center;margin:12px 0;">
-      ${renderAvatarHtml(c, 92)}
+      ${renderAvatarHtml(c, 88)}
       <div>
-        <h2 style="margin:0;font-size:20px;">${c.name}</h2>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px;">官方英文名：${c.wikiName}</div>
+        <h2 style="margin:0;font-size:19px;">${c.name}</h2>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">圖鑑索引名：${c.wikiName}</div>
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
           <button class="btn ${isOwned ? 'btn-green' : ''}" onclick="toggleOwned('${c.id}');openDetailModal('${c.id}')">
             ${isOwned ? '✓ 已收服' : '＋ 標記已收服'}
@@ -2146,12 +2300,12 @@ function openDetailModal(charId) {
 
     <div class="step-box" style="margin-bottom:12px;">
       <div style="font-weight:800;margin-bottom:4px;">完整三階段進化路線</div>
-      <div><b>第 1 步（Baby 細胞）：</b>${c.cell} ➔ <b>${c.baby}</b></div>
+      <div><b>第 1 步（環境細胞）：</b>${c.cell} ➔ <b>${c.baby}</b></div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-        ${renderFoodVisualIconHtml(c.food, 38)}
-        <div><b>第 2 步（兒童期餵食）：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
+        ${renderFoodVisualIconHtml(c.food, 36)}
+        <div><b>第 2 步（兒童餵食）：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
       </div>
-      <div style="margin-top:4px;"><b>第 3 步（青年期照料）：</b><span style="color:#be185d;font-weight:800;">${formatCareLabel(c.care)}</span> ➔ <b>${c.name}</b></div>
+      <div style="margin-top:4px;"><b>第 3 步（青年照料）：</b><span style="color:#be185d;font-weight:800;">${formatCareLabel(c.care)}</span> ➔ <b>${c.name}</b></div>
     </div>
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
@@ -2201,21 +2355,13 @@ function handleCustomPhotoUpload(event, charId) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = (e) => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const maxDim = 240;
-      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      state.customImages[charId] = canvas.toDataURL('image/jpeg', 0.85);
+    processMametchiCutout(e.target.result, 160, (cutUrl) => {
+      state.customImages[charId] = cutUrl;
       saveState();
       renderAllViews();
       openDetailModal(charId);
-      showToast('已換上你的機台實拍照！');
-    };
-    img.src = e.target.result;
+      showToast('已去背並調整為適合大小！');
+    });
   };
   reader.readAsDataURL(file);
 }
@@ -2260,8 +2406,8 @@ function openDevicesModal() {
   const cnt = state.myDevices.length;
   const hint = document.getElementById('deviceUnlockHint');
   hint.innerHTML = cnt >= 3
-    ? `你目前勾選了 <b>${cnt} 款</b>機型（已達 3 種顏色），可自行透過跨機通訊解鎖「角龍吉、人魚吉、獨角獸吉、森龍吉、冰晶鳳凰吉」等隱藏角色！`
-    : `你目前勾選了 <b>${cnt} 款</b>機型。隱藏角色需要「青年期與其他 2 種顏色機器通訊（共 3 色）」，若要解鎖記得找朋友連線喔！`;
+    ? `你目前勾選了 <b>${cnt} 款</b>機型（已達 3 種顏色），可自行透過跨機通訊解鎖各機型隱藏角色（需注意不可從 Sprout / Float 青年進化）！`
+    : `你目前勾選了 <b>${cnt} 款</b>機型。隱藏角色需要「青年期與其他 2 種不同顏色機台連線（共 3 色）」，若要解鎖記得找朋友連線喔！`;
 
   document.getElementById('devicesModal').classList.add('open');
 }
@@ -2287,7 +2433,7 @@ function closeDevicesModal() { document.getElementById('devicesModal').classList
 // ==================== 12. TRANSFER CODE & JSON BACKUP ====================
 function generateTransferCode() {
   const payload = {
-    v: 3,
+    v: 4,
     o: state.owned,
     w: state.wishlist,
     n: state.notes,
@@ -2331,7 +2477,7 @@ function downloadJsonBackup() {
 }
 
 function applyImportedPayload(data) {
-  if (data.v === 3 || Array.isArray(data.o)) {
+  if (data.v === 4 || data.v === 3 || Array.isArray(data.o)) {
     state.owned = data.o || [];
     state.wishlist = data.w || [];
     state.notes = data.n || {};
@@ -2387,6 +2533,13 @@ loadState();
 populateFilters();
 rebuildSwipeDeck();
 renderAllViews();
+
+processMametchiCutout(RAW_MAMETCHI_DATA_URL, 96, (cutUrl) => {
+  MAMETCHI_CUTOUT_URL = cutUrl;
+  applyMametchiBranding();
+  renderAllViews();
+});
+
 fetchWikiImagesBatch();
 </script>
 </body>
