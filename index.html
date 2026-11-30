@@ -47,7 +47,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: 24px;
+    padding-bottom: 84px;
     overflow-x: hidden;
   }
 
@@ -84,7 +84,7 @@
     flex-shrink: 0;
     box-shadow: 0 4px 12px rgba(236, 72, 153, 0.14);
   }
-  .brand-logo img, .brand-logo svg { width: 88%; height: 88%; object-fit: contain; display: block; }
+  .brand-logo svg { width: 92%; height: 92%; display: block; }
   .brand h1 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.25; }
   .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
   .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -693,45 +693,40 @@
   }
   .dex-actions button.is-owned { background: var(--green); color: #fff; border-color: var(--green); }
 
-  /* TAMA PARADISE KEY VISUAL FOOTER BANNER */
-  .paradise-footer {
-    max-width: 1240px;
-    margin: 28px auto 0;
-    padding: 0 14px;
-  }
-  .paradise-banner {
-    position: relative;
-    background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 36%, #f3e8ff 72%, #dcfce7 100%);
-    border: 2px solid #e9d5ff;
-    border-radius: 24px;
-    padding: 20px 18px;
-    text-align: center;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .paradise-cast-row {
+  /* FIXED BOTTOM DECORATIVE MASCOTS BAR (NO TEXT) */
+  .fixed-pet-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1.5px solid var(--border);
+    padding: 6px 12px;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 -6px 20px rgba(45, 38, 56, 0.08);
   }
-  .cast-mascot {
-    width: 60px;
-    height: 60px;
-    background: rgba(255,255,255,0.88);
-    border: 2px solid #ffffff;
-    border-radius: 18px;
+  .fixed-pet-item {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #faf5ff;
+    border: 1.5px solid #e9d5ff;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 14px rgba(45, 38, 56, 0.08);
-    transition: transform 0.2s;
     cursor: pointer;
+    transition: transform 0.16s;
+    flex-shrink: 0;
   }
-  .cast-mascot:hover { transform: translateY(-6px) rotate(-4deg); }
-  .cast-mascot img { width: 84%; height: 84%; object-fit: contain; display: block; }
+  .fixed-pet-item:hover { transform: translateY(-4px) scale(1.06); }
+  .fixed-pet-item:active { transform: scale(0.94); }
+  .fixed-pet-item img { width: 86%; height: 86%; object-fit: contain; display: block; }
+  .fixed-pet-item svg { width: 88%; height: 88%; display: block; }
 
   /* Cursor Trail Particles */
   .cursor-sparkle {
@@ -771,7 +766,7 @@
   }
   .toast {
     position: fixed;
-    bottom: 22px;
+    bottom: 72px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
     background: #2d2638;
@@ -813,9 +808,7 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-logo" title="麻美吉">
-        <img id="headerMametchiImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='2' width='5' height='9' rx='2' fill='%231e3a8a'/%3E%3Crect x='19' y='2' width='5' height='9' rx='2' fill='%231e3a8a'/%3E%3Crect x='6' y='10' width='20' height='16' rx='7' fill='%23fef08a' stroke='%231e3a8a' stroke-width='2'/%3E%3Ccircle cx='12' cy='17' r='2.2' fill='%231e3a8a'/%3E%3Ccircle cx='20' cy='17' r='2.2' fill='%231e3a8a'/%3E%3Ccircle cx='9' cy='20' r='1.8' fill='%23f472b6'/%3E%3Ccircle cx='23' cy='20' r='1.8' fill='%23f472b6'/%3E%3Cpath d='M13 21 Q16 24 19 21' fill='none' stroke='%231e3a8a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" alt="麻美吉" />
-      </div>
+      <div class="brand-logo" id="headerMametchiBox" title="麻美吉"></div>
       <div>
         <h1>塔麻可吉樂園</h1>
         <p>點圖片直接標記已收服 &amp; 全機型進化路線</p>
@@ -949,16 +942,8 @@
   </section>
 </main>
 
-<!-- KEY VISUAL FOOTER BANNER -->
-<footer class="paradise-footer">
-  <div class="paradise-banner" id="paradiseFooterBanner">
-    <div class="paradise-cast-row" id="paradiseCastRow"></div>
-    <div style="font-size:15px;font-weight:900;color:#4c1d95;">🌟 塔麻可吉樂園 · 星球培育收集圖鑑 🌟</div>
-    <div style="font-size:12px;color:#6b21a8;margin-top:4px;">
-      免註冊自動儲存進度｜支援手機觸控與桌機像素麻美吉游標互動｜點擊上方吉祥物可查看攻略
-    </div>
-  </div>
-</footer>
+<!-- FIXED BOTTOM DECORATIVE MASCOTS BAR (NO TEXT) -->
+<div class="fixed-pet-bar" id="fixedPetBar"></div>
 
 <!-- DETAIL MODAL -->
 <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
@@ -1124,9 +1109,7 @@ const SHELLS = [
   { id: 'cosmos', shortName: '霓虹宇宙機', name: '霓虹宇宙機', color: '#6366f1', cell: '宇宙星球（於宇宙星球培育銀河兒童並集滿 4 顆細胞進化）', baby: '銀河兒童', babyWiki: 'Galaxy Kid', palette: ['#818cf8', '#e0e7ff', '#4f46e5'] }
 ];
 
-// Each adult entry: [id, name, wikiName, care, fallbackWiki, tintClass]
 const BRANCHES = [
-  // LAND
   ['land', '吼吼青年', 'Roar Young', 'Gaaoyoung', '肉類 (大塊肉/小塊肉/牛排)', [
     ['land_1', '喵嗚吉', 'Meowtchi', '0'],
     ['land_2', '布丁吉', 'Pochitchi', '0-1'],
@@ -1155,7 +1138,6 @@ const BRANCHES = [
     ['land_19', '灌木吉', 'Shigemi-san', '6+']
   ]],
 
-  // WATER
   ['ocean', '滑行青年', 'Glide Young', 'Pukayoung', '海鮮/貝類/烤海鮮', [
     ['ocean_1', '海豚吉', 'Irukatchi', '0'],
     ['ocean_2', '海龜吉', 'Kametchi', '0-1'],
@@ -1184,7 +1166,6 @@ const BRANCHES = [
     ['ocean_19', '大王具足蟲吉', 'Gusokutchi', '6+']
   ]],
 
-  // SKY (蜜蜂吉正確為 Hatchitchi)
   ['sky', '振翅青年', 'Flap Young', 'Habatayoung', '飛天雞肉/雞排', [
     ['sky_1', '貓頭鷹吉', 'Horhotchi', '0'],
     ['sky_2', '飛鼠吉', 'Mongatchi', '0-1'],
@@ -1213,7 +1194,6 @@ const BRANCHES = [
     ['sky_19', '岩漿吉', 'Magmatchi', '6+']
   ]],
 
-  // FOREST (森梟吉與水蜜桃吉加入 Wiki 精靈圖與主條目備援)
   ['forest', '森之吼吼青年', 'Roar Young', 'Morigaaoyoung', '北京烤鴨/叉燒肉/包子', [
     ['forest_1', '森梟吉', 'Forest Horhotchi', '0', 'Horhotchi', 'forest-tint'],
     ['forest_2', '狐狸吉', 'Konkotchi', '0-1'],
@@ -1242,7 +1222,6 @@ const BRANCHES = [
     ['forest_19', '白蘿蔔吉', 'Rushraditchi', '6+']
   ]],
 
-  // GLACIER (冰海豚吉加入 Irukatchi 冰晶色調備援)
   ['glacier', '冰原吼吼青年', 'Roar Young', 'Hyogayoung', '冷凍肉/罐頭肉/燉牛肉', [
     ['glacier_1', '白貂吉', 'Okojotchi', '0'],
     ['glacier_2', '冰原狼吉', 'Wolftchi', '0-1'],
@@ -1271,7 +1250,6 @@ const BRANCHES = [
     ['glacier_19', '雪花吉', 'Yukiraratchi', '6+']
   ]],
 
-  // COSMOS (Neon Planets 官方完整 4 大星系青年＋17 隻角色！)
   ['cosmos', '電波青年', 'Piko Young', 'Piko Young', '星塵電波/宇宙培育', [
     ['cosmos_1', '宇宙吉', 'Cosmitchi', '0'],
     ['cosmos_2', '星森吉', 'Hoshimortchi', '0-1'],
@@ -1349,7 +1327,7 @@ ALL_CHARACTERS.push({
 
 // ==================== 2. STATE & LOCALSTORAGE ====================
 const STORAGE_KEY = 'tama_paradise_state_v5';
-const IMG_CACHE_KEY = 'tama_img_cache_v11';
+const IMG_CACHE_KEY = 'tama_img_cache_v12';
 
 let state = {
   owned: [],
@@ -1392,7 +1370,7 @@ function saveState(markUnsaved = true) {
   updateHeaderStats();
 }
 
-// ==================== 3. WIKI FETCH + MOBILE IMAGE FIX ====================
+// ==================== 3. MAMETCHI & WIKI IMAGE SYSTEM ====================
 function isValidWikiArtworkUrl(url) {
   if (!url) return false;
   const lower = url.toLowerCase();
@@ -1408,29 +1386,31 @@ function resolveWikiUrl(key, fallbackKey = '') {
   return '';
 }
 
-function buildFallbackMametchiSvg() {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <ellipse cx="21" cy="17" rx="6.5" ry="12.5" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2"/>
-    <ellipse cx="43" cy="17" rx="6.5" ry="12.5" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2"/>
-    <ellipse cx="32" cy="37" rx="20" ry="17" fill="#fef08a" stroke="#1e3a8a" stroke-width="3"/>
-    <ellipse cx="24.5" cy="34.5" rx="4.2" ry="5" fill="#1e3a8a"/>
-    <circle cx="26" cy="33" r="1.5" fill="#fff"/>
-    <ellipse cx="39.5" cy="34.5" rx="4.2" ry="5" fill="#1e3a8a"/>
-    <circle cx="41" cy="33" r="1.5" fill="#fff"/>
-    <circle cx="17" cy="40" r="3.2" fill="#f9a8d4"/>
-    <circle cx="47" cy="40" r="3.2" fill="#f9a8d4"/>
-    <path d="M26 42 Q32 47 38 42 Z" fill="#1e3a8a"/>
-    <path d="M22 54 L22 60 M42 54 L42 60" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+function buildMametchiBadgeSvg() {
+  return `
+    <svg viewBox="0 0 36 36" width="100%" height="100%" aria-label="麻美吉">
+      <rect x="9" y="3" width="6" height="10" rx="2.5" fill="#1e3a8a"/>
+      <rect x="21" y="3" width="6" height="10" rx="2.5" fill="#1e3a8a"/>
+      <rect x="7" y="11" width="22" height="18" rx="8" fill="#fef08a" stroke="#1e3a8a" stroke-width="2.2"/>
+      <ellipse cx="13.5" cy="19" rx="2.6" ry="3.2" fill="#1e3a8a"/>
+      <circle cx="14.3" cy="18" r="1" fill="#ffffff"/>
+      <ellipse cx="22.5" cy="19" rx="2.6" ry="3.2" fill="#1e3a8a"/>
+      <circle cx="23.3" cy="18" r="1" fill="#ffffff"/>
+      <circle cx="10.5" cy="22.5" r="2" fill="#f9a8d4"/>
+      <circle cx="25.5" cy="22.5" r="2" fill="#f9a8d4"/>
+      <path d="M14.5 23.5 Q18 27 21.5 23.5" fill="none" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  `;
 }
 
 function applyMametchiOfficialIcon() {
-  const mUrl = resolveWikiUrl('Mametchi') || buildFallbackMametchiSvg();
-  const hdr = document.getElementById('headerMametchiImg');
-  if (hdr) {
-    hdr.onerror = () => { hdr.src = buildFallbackMametchiSvg(); };
-    hdr.src = mUrl;
+  const box = document.getElementById('headerMametchiBox');
+  if (!box) return;
+  const wikiUrl = resolveWikiUrl('Mametchi');
+  if (wikiUrl) {
+    box.innerHTML = `<img src="${wikiUrl}" alt="麻美吉" loading="eager" referrerpolicy="no-referrer" style="width:88%;height:88%;object-fit:contain;display:block;" onerror="this.parentElement.innerHTML=buildMametchiBadgeSvg();" />`;
+  } else {
+    box.innerHTML = buildMametchiBadgeSvg();
   }
 }
 
@@ -1446,6 +1426,7 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
     'Horhotchi',
     'Irukatchi',
     'Meowtchi',
+    'Cosmitchi',
     'Kiwitchi',
     'Kiwitchi (2025)',
     'Hatchitchi',
@@ -1462,7 +1443,7 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
   const missing = uniqueTitles.filter(t => !(t in imgCache));
   if (!missing.length) {
     applyMametchiOfficialIcon();
-    renderFooterCast();
+    renderFixedPetBar();
     return;
   }
 
@@ -1493,7 +1474,7 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
 
       localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imgCache));
       applyMametchiOfficialIcon();
-      renderFooterCast();
+      renderFixedPetBar();
       renderAllViews();
     } catch (e) {
       console.warn('Wiki fetch skipped:', e);
@@ -1502,9 +1483,9 @@ async function fetchWikiImagesBatch(forceRefresh = false) {
 }
 
 function refreshOfficialImages() {
-  showToast('正在重新抓取官方角色與食物圖片...');
+  showToast('正在重新抓取角色與食物圖片...');
   fetchWikiImagesBatch(true).then(() => {
-    showToast('官方圖庫已更新完成！');
+    showToast('圖庫已更新完成！');
   });
 }
 
@@ -1579,28 +1560,31 @@ function renderStageDeviceHtml(wikiKey, fallbackKey, palette, size = 58) {
   return `<div class="tama-shell-wrap" style="width:${size}px;height:${size}px;">${fallbackShell}</div>`;
 }
 
-// ==================== 4. FOOTER KEY VISUAL & MAMETCHI CURSOR ====================
-function renderFooterCast() {
-  const row = document.getElementById('paradiseCastRow');
-  if (!row) return;
-  const mascots = [
-    { id: 'land_6', name: '麻美吉', wiki: 'Mametchi', fallback: buildFallbackMametchiSvg() },
-    { id: 'land_1', name: '喵嗚吉', wiki: 'Meowtchi', fallback: '' },
-    { id: 'ocean_1', name: '海豚吉', wiki: 'Irukatchi', fallback: '' },
-    { id: 'sky_1', name: '貓頭鷹吉', wiki: 'Horhotchi', fallback: '' },
-    { id: 'cosmos_1', name: '宇宙吉', wiki: 'Cosmitchi', fallback: '' }
+// ==================== 4. FIXED BOTTOM MASCOTS BAR & MAMETCHI CURSOR ====================
+function renderFixedPetBar() {
+  const bar = document.getElementById('fixedPetBar');
+  if (!bar) return;
+  const pets = [
+    { id: 'land_6', wiki: 'Mametchi', isMametchi: true, palette: ['#fde047', '#fef9c3', '#1e3a8a'] },
+    { id: 'land_1', wiki: 'Meowtchi', palette: ['#f472b6', '#fce7f3', '#db2777'] },
+    { id: 'ocean_1', wiki: 'Irukatchi', palette: ['#38bdf8', '#e0f2fe', '#0284c7'] },
+    { id: 'sky_1', wiki: 'Horhotchi', palette: ['#a78bfa', '#ede9fe', '#7c3aed'] },
+    { id: 'cosmos_1', wiki: 'Cosmitchi', palette: ['#818cf8', '#e0e7ff', '#4f46e5'] }
   ];
 
-  row.innerHTML = mascots.map(m => {
-    const url = resolveWikiUrl(m.wiki) || m.fallback;
-    const inner = url
-      ? `<img src="${url}" alt="${m.name}" loading="eager" referrerpolicy="no-referrer" />`
-      : `<div style="width:40px;height:40px;">${buildCleanDeviceSvg()}</div>`;
-    return `
-      <div class="cast-mascot" title="${m.name}" onclick="openDetailModal('${m.id}')">
-        ${inner}
-      </div>
-    `;
+  bar.innerHTML = pets.map(p => {
+    if (p.isMametchi) {
+      const mUrl = resolveWikiUrl('Mametchi');
+      const content = mUrl
+        ? `<img src="${mUrl}" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML=buildMametchiBadgeSvg();" />`
+        : buildMametchiBadgeSvg();
+      return `<div class="fixed-pet-item" onclick="openDetailModal('${p.id}')">${content}</div>`;
+    }
+    const url = resolveWikiUrl(p.wiki);
+    const content = url
+      ? `<img src="${url}" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="tama-shell-wrap" style="display:none;">${buildCleanDeviceSvg(p.palette)}</div>`
+      : `<div class="tama-shell-wrap">${buildCleanDeviceSvg(p.palette)}</div>`;
+    return `<div class="fixed-pet-item" onclick="openDetailModal('${p.id}')">${content}</div>`;
   }).join('');
 }
 
@@ -2551,7 +2535,7 @@ loadState();
 populateFilters();
 rebuildSwipeDeck();
 applyMametchiOfficialIcon();
-renderFooterCast();
+renderFixedPetBar();
 renderAllViews();
 fetchWikiImagesBatch();
 </script>
