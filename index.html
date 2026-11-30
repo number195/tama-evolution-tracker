@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Tamagotchi Paradise 塔麻可吉樂園｜電子機簡化圖鑑 &amp; 進化培育指南</title>
+<title>Tamagotchi Paradise 塔麻可吉樂園｜全景進化樹狀圖 &amp; 培育圖鑑</title>
 <style>
   :root {
     --bg: #fdf8ff;
@@ -174,7 +174,7 @@
   }
   .toggle-chip.active { background: var(--accent-soft); border-color: var(--accent); color: #be185d; }
 
-  /* Simplified Tama-Device Avatar Frame */
+  /* Faceless Shell Avatar Frame */
   .tama-avatar {
     position: relative;
     width: 76px;
@@ -197,7 +197,7 @@
     transition: transform 0.2s, filter 0.2s;
   }
   .tama-avatar:hover img { transform: scale(1.08); }
-  .tama-device-wrap {
+  .tama-shell-wrap {
     width: 86%;
     height: 86%;
     display: flex;
@@ -220,12 +220,12 @@
   .src-badge.custom { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
   .src-badge.illus { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
 
-  /* Official Food Artwork Above Teen Label */
+  /* Pixel Food Sprite Above Teen Label */
   .teen-food-img-box {
-    width: 50px;
-    height: 50px;
+    width: 54px;
+    height: 54px;
     border-radius: 14px;
-    background: #fffbeb;
+    background: #fffdf7;
     border: 1.5px solid #fde68a;
     display: flex;
     align-items: center;
@@ -233,10 +233,11 @@
     overflow: hidden;
     margin-bottom: 4px;
     box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
+    image-rendering: pixelated;
   }
   .teen-food-img-box img {
-    width: 86%;
-    height: 86%;
+    width: 88%;
+    height: 88%;
     object-fit: contain;
   }
   .food-pill {
@@ -471,8 +472,8 @@
     box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
   }
   .overview-wrapper.grayscale-mode .node-card:not(.owned) .tama-avatar img,
-  .overview-wrapper.grayscale-mode .node-card:not(.owned) .tama-device-wrap,
-  .full-chart-panel.grayscale-mode .mini-tree-node:not(.owned) .tama-device-wrap {
+  .overview-wrapper.grayscale-mode .node-card:not(.owned) .tama-shell-wrap,
+  .full-chart-panel.grayscale-mode .mini-tree-node:not(.owned) .tama-shell-wrap {
     filter: grayscale(100%) opacity(0.45);
   }
   .node-card.dimmed { opacity: 0.22; transform: scale(0.97); }
@@ -716,14 +717,12 @@
       <div class="brand-logo">
         <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
           <path d="M16 4C9.5 4 5 11.2 5 19.2C5 25.4 9.6 29 16 29C22.4 29 27 25.4 27 19.2C27 11.2 22.5 4 16 4Z" fill="#fff"/>
-          <rect x="10" y="13" width="12" height="9" rx="2" fill="#2d2638"/>
-          <circle cx="14" cy="17.5" r="1.2" fill="#f472b6"/>
-          <circle cx="18" cy="17.5" r="1.2" fill="#f472b6"/>
+          <rect x="10" y="12" width="12" height="9" rx="2" fill="#2d2638"/>
         </svg>
       </div>
       <div>
         <h1>Tamagotchi Paradise 塔麻可吉樂園</h1>
-        <p>全景進化樹狀圖 &amp; 電子機簡化攻略圖鑑</p>
+        <p>全景進化樹狀圖 &amp; 像素食物攻略圖鑑</p>
       </div>
     </div>
     <div class="header-actions">
@@ -753,7 +752,7 @@
       <div class="full-chart-header">
         <div>
           <strong style="font-size:16px;">🌳 全部圖鑑進化全景樹狀圖</strong>
-          <span style="font-size:12px;color:var(--muted);margin-left:8px;">左側為蛋/細胞起點與各 Baby 分流，右側為各餵食路線與青年/成年進化樹</span>
+          <span style="font-size:12px;color:var(--muted);margin-left:8px;">左側為蛋/細胞起點與各 Baby 分流，右側為各食物路線與進化分支</span>
         </div>
         <button class="btn" id="toggleFullChartBtn" onclick="toggleFullChart()">展開/收合全景樹狀圖</button>
       </div>
@@ -917,74 +916,111 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ==================== 1. SHELLS, OFFICIAL FOODS & WIKI DATABASE ====================
+// ==================== 1. SHELLS, PIXEL FOODS & WIKI DATABASE ====================
 const FOOD_META = {
-  '餵肉！': { emoji: '🥩', wiki: 'Meat', kind: 'meat', col: '#e11d48' },
-  '餵胡蘿蔔！': { emoji: '🥕', wiki: 'Carrot', kind: 'carrot', col: '#f97316' },
-  '餵甲蟲！': { emoji: '🪲', wiki: 'Beetle', kind: 'bug', col: '#16a34a' },
-  '無特定食物': { emoji: '🍃', wiki: '', kind: 'none', col: '#10b981' },
-  '餵海鮮！': { emoji: '🦐', wiki: 'Seafood', kind: 'seafood', col: '#0284c7' },
-  '餵海藻！': { emoji: '🌿', wiki: 'Seaweed', kind: 'kelp', col: '#0d9488' },
-  '餵浮游生物！': { emoji: '🦠', wiki: 'Plankton', kind: 'plankton', col: '#2563eb' },
-  '餵雞肉！': { emoji: '🍗', wiki: 'Chicken', kind: 'chicken', col: '#d97706' },
-  '餵玉米！': { emoji: '🌽', wiki: 'Corn', kind: 'corn', col: '#eab308' },
-  '餵糖漿！': { emoji: '🍯', wiki: 'Syrup', kind: 'syrup', col: '#f59e0b' },
-  '餵森林肉！': { emoji: '🍖', wiki: 'Meat', kind: 'meat', col: '#b91c1c' },
-  '餵野果！': { emoji: '🍓', wiki: 'Berry', kind: 'berry', col: '#e11d48' },
-  '餵竹筍！': { emoji: '🎋', wiki: 'Bamboo', kind: 'sprout', col: '#15803d' },
-  '餵冰魚！': { emoji: '🐟', wiki: 'Fish', kind: 'fish', col: '#06b6d4' },
-  '餵雪莓！': { emoji: '🫐', wiki: 'Berry', kind: 'berry', col: '#3b82f6' },
-  '餵椰子！': { emoji: '🥥', wiki: 'Coconut', kind: 'coconut', col: '#78350f' },
-  '餵芒果！': { emoji: '🥭', wiki: 'Mango', kind: 'mango', col: '#fb923c' },
-  '餵星塵糖！': { emoji: '🍬', wiki: 'Candy', kind: 'candy', col: '#a855f7' },
-  '餵月亮餅！': { emoji: '🥮', wiki: 'Cake', kind: 'cake', col: '#ca8a04' }
+  '餵肉！': { label: '大塊肉', wiki: 'Meat', kind: 'meat', c1: '#b45309', c2: '#fbbf24', c3: '#fef3c7' },
+  '餵胡蘿蔔！': { label: '胡蘿蔔', wiki: 'Carrot', kind: 'carrot', c1: '#ea580c', c2: '#fb923c', c3: '#22c55e' },
+  '餵甲蟲！': { label: '甲蟲', wiki: 'Beetle', kind: 'bug', c1: '#15803d', c2: '#a855f7', c3: '#bef264' },
+  '無特定食物': { label: '無特定', wiki: '', kind: 'leaf', c1: '#16a34a', c2: '#4ade80', c3: '#dcfce7' },
+  '餵海鮮！': { label: '海鮮', wiki: 'Seafood', kind: 'seafood', c1: '#e11d48', c2: '#fb7185', c3: '#38bdf8' },
+  '餵海藻！': { label: '海藻', wiki: 'Seaweed', kind: 'kelp', c1: '#0d9488', c2: '#2dd4bf', c3: '#99f6e4' },
+  '餵浮游生物！': { label: '浮游生物', wiki: 'Plankton', kind: 'plankton', c1: '#eab308', c2: '#fef08a', c3: '#38bdf8' },
+  '餵雞肉！': { label: '飛天雞肉', wiki: 'Chicken', kind: 'chicken', c1: '#d97706', c2: '#fef3c7', c3: '#f59e0b' },
+  '餵玉米！': { label: '玉米', wiki: 'Corn', kind: 'corn', c1: '#eab308', c2: '#fde047', c3: '#4ade80' },
+  '餵糖漿！': { label: '蜂蜜糖漿', wiki: 'Syrup', kind: 'syrup', c1: '#f59e0b', c2: '#fef08a', c3: '#b45309' },
+  '餵森林肉！': { label: '叉燒肉', wiki: 'Meat', kind: 'meat', c1: '#dc2626', c2: '#f87171', c3: '#fde68a' },
+  '餵野果！': { label: '柿子果', wiki: 'Berry', kind: 'berry', c1: '#ea580c', c2: '#fb923c', c3: '#16a34a' },
+  '餵竹筍！': { label: '赤竹葉', wiki: 'Bamboo', kind: 'kelp', c1: '#15803d', c2: '#4ade80', c3: '#bbf7d0' },
+  '餵冰魚！': { label: '冰晶魚', wiki: 'Fish', kind: 'fish', c1: '#0284c7', c2: '#7dd3fc', c3: '#e0f2fe' },
+  '餵雪莓！': { label: '雪莓果', wiki: 'Berry', kind: 'berry', c1: '#2563eb', c2: '#60a5fa', c3: '#4ade80' },
+  '餵椰子！': { label: '椰子', wiki: 'Coconut', kind: 'coconut', c1: '#78350f', c2: '#a16207', c3: '#ffffff' },
+  '餵芒果！': { label: '芒果', wiki: 'Mango', kind: 'mango', c1: '#f97316', c2: '#facc15', c3: '#ef4444' },
+  '餵星塵糖！': { label: '星塵糖', wiki: 'Candy', kind: 'candy', c1: '#9333ea', c2: '#e879f9', c3: '#fef08a' },
+  '餵月亮餅！': { label: '月亮餅', wiki: 'Cake', kind: 'cake', c1: '#ca8a04', c2: '#fde047', c3: '#fef9c3' }
 };
 
-function renderFoodVisualIconHtml(foodText, size = 44) {
-  const m = FOOD_META[foodText] || { emoji: '🍽️', wiki: '', kind: 'none', col: '#ec4899' };
-  const wikiUrl = m.wiki ? imgCache[m.wiki] : '';
+// Pixel-art food sprite matching the Paradise hunt/feeding pixel art style
+function buildPixelFoodSvg(foodText) {
+  const m = FOOD_META[foodText] || { kind: 'berry', c1: '#ea580c', c2: '#fb923c', c3: '#22c55e' };
+  const dark = '#2d2638';
 
-  let fallbackArt = `<circle cx="16" cy="17" r="9" fill="${m.col}22" stroke="${m.col}" stroke-width="2.2"/><text x="16" y="21" text-anchor="middle" font-size="13">${m.emoji}</text>`;
   if (m.kind === 'meat' || m.kind === 'chicken') {
-    fallbackArt = `
-      <rect x="6" y="10" width="16" height="12" rx="6" fill="${m.col}"/>
-      <circle cx="9.5" cy="14" r="2" fill="#fff" opacity="0.7"/>
-      <circle cx="23" cy="13" r="3.2" fill="#fef3c7" stroke="${m.col}" stroke-width="1.5"/>
-      <circle cx="23" cy="19" r="3.2" fill="#fef3c7" stroke="${m.col}" stroke-width="1.5"/>
-    `;
-  } else if (m.kind === 'carrot') {
-    fallbackArt = `
-      <polygon points="7,25 23,10 21,25" fill="${m.col}"/>
-      <path d="M22 11 L28 6 M23 12 L29 12 M21 10 L24 5" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
-    `;
-  } else if (m.kind === 'corn') {
-    fallbackArt = `
-      <ellipse cx="16" cy="16" rx="6" ry="9" fill="${m.col}"/>
-      <path d="M10 19 C7 24, 12 27, 16 25 C20 27, 25 24, 22 19" fill="#4ade80"/>
+    return `
+      <svg viewBox="0 0 20 20" width="100%" height="100%" shape-rendering="crispEdges">
+        <rect x="14" y="4" width="3" height="3" fill="${m.c3}" stroke="${dark}" stroke-width="1"/>
+        <rect x="14" y="8" width="3" height="3" fill="${m.c3}" stroke="${dark}" stroke-width="1"/>
+        <rect x="12" y="6" width="3" height="3" fill="${m.c3}"/>
+        <rect x="4" y="7" width="9" height="8" rx="3" fill="${m.c1}" stroke="${dark}" stroke-width="1.2"/>
+        <rect x="6" y="9" width="5" height="4" fill="${m.c2}"/>
+      </svg>
     `;
   }
+  if (m.kind === 'carrot') {
+    return `
+      <svg viewBox="0 0 20 20" width="100%" height="100%" shape-rendering="crispEdges">
+        <rect x="14" y="2" width="2" height="3" fill="${m.c3}"/>
+        <rect x="16" y="3" width="3" height="2" fill="${m.c3}"/>
+        <polygon points="3,17 14,5 16,15" fill="${m.c2}" stroke="${dark}" stroke-width="1.2" stroke-linejoin="round"/>
+        <line x1="7" y1="13" x2="10" y2="10" stroke="${m.c1}" stroke-width="1.4"/>
+        <line x1="10" y1="15" x2="13" y2="12" stroke="${m.c1}" stroke-width="1.4"/>
+      </svg>
+    `;
+  }
+  if (m.kind === 'corn') {
+    return `
+      <svg viewBox="0 0 20 20" width="100%" height="100%" shape-rendering="crispEdges">
+        <rect x="7" y="3" width="6" height="11" rx="2" fill="${m.c2}" stroke="${dark}" stroke-width="1.2"/>
+        <rect x="8" y="5" width="2" height="2" fill="${m.c1}"/>
+        <rect x="11" y="7" width="2" height="2" fill="${m.c1}"/>
+        <rect x="8" y="9" width="2" height="2" fill="${m.c1}"/>
+        <path d="M5 12 Q10 19 15 12" fill="none" stroke="${m.c3}" stroke-width="2.5"/>
+      </svg>
+    `;
+  }
+  if (m.kind === 'kelp') {
+    return `
+      <svg viewBox="0 0 20 20" width="100%" height="100%" shape-rendering="crispEdges">
+        <path d="M10 17 L10 3" stroke="${dark}" stroke-width="1.5"/>
+        <rect x="5" y="6" width="4" height="3" fill="${m.c2}" stroke="${dark}" stroke-width="1"/>
+        <rect x="11" y="9" width="4" height="3" fill="${m.c1}" stroke="${dark}" stroke-width="1"/>
+        <rect x="6" y="13" width="3" height="2" fill="${m.c3}" stroke="${dark}" stroke-width="1"/>
+      </svg>
+    `;
+  }
+  return `
+    <svg viewBox="0 0 20 20" width="100%" height="100%" shape-rendering="crispEdges">
+      <rect x="9" y="2" width="2" height="3" fill="${m.c3}"/>
+      <rect x="4" y="5" width="12" height="12" rx="5" fill="${m.c2}" stroke="${dark}" stroke-width="1.2"/>
+      <rect x="6" y="7" width="4" height="3" fill="${m.c1}"/>
+      <rect x="12" y="7" width="2" height="2" fill="#ffffff"/>
+    </svg>
+  `;
+}
 
-  const svgHtml = `<svg viewBox="0 0 32 32" width="84%" height="84%">${fallbackArt}</svg>`;
+function renderFoodVisualIconHtml(foodText, size = 46) {
+  const m = FOOD_META[foodText] || { label: foodText, wiki: '' };
+  const wikiUrl = m.wiki ? imgCache[m.wiki] : '';
+  const pixelSvg = buildPixelFoodSvg(foodText);
 
   if (isValidWikiArtworkUrl(wikiUrl)) {
     return `
-      <div class="teen-food-img-box" style="width:${size}px;height:${size}px;">
+      <div class="teen-food-img-box" style="width:${size}px;height:${size}px;" title="${foodText}">
         <img src="${wikiUrl}" alt="${foodText}" referrerpolicy="no-referrer"
           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${svgHtml}</div>
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;padding:5px;">${pixelSvg}</div>
       </div>
     `;
   }
   return `
-    <div class="teen-food-img-box" style="width:${size}px;height:${size}px;">
-      ${svgHtml}
+    <div class="teen-food-img-box" style="width:${size}px;height:${size}px;" title="${foodText}">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:5px;">${pixelSvg}</div>
     </div>
   `;
 }
 
 function renderFoodBadgeHtml(foodText) {
-  const m = FOOD_META[foodText] || { emoji: '🍽️' };
-  return `<span class="food-pill"><span>${m.emoji}</span><span>${foodText}</span></span>`;
+  const m = FOOD_META[foodText] || { label: foodText };
+  return `<span class="food-pill">${foodText}</span>`;
 }
 
 const SHELLS = [
@@ -1205,7 +1241,7 @@ ALL_CHARACTERS.push({
 
 // ==================== 2. STATE & LOCALSTORAGE ====================
 const STORAGE_KEY = 'tama_paradise_state_v3';
-const IMG_CACHE_KEY = 'tama_img_cache_v4';
+const IMG_CACHE_KEY = 'tama_img_cache_v5';
 
 let state = {
   owned: [],
@@ -1247,7 +1283,7 @@ function saveState(markUnsaved = true) {
   updateHeaderStats();
 }
 
-// ==================== 3. WIKI FETCH + SIMPLIFIED TAMA-DEVICE SPRITE ====================
+// ==================== 3. WIKI FETCH + FACELESS TAMA-DEVICE SHELL ====================
 function isValidWikiArtworkUrl(url) {
   if (!url) return false;
   const lower = url.toLowerCase();
@@ -1314,8 +1350,8 @@ function refreshOfficialImages() {
   });
 }
 
-// Simplified Tamagotchi-device icon SVG (egg/device shell + simplified pixel inner screen)
-function buildSimplifiedDeviceSvg(seedKey, shape, palette = ['#f472b6', '#fce7f3', '#db2777']) {
+// Faceless Tamagotchi-device shell SVG (no face/eyes/mouth inside)
+function buildFacelessDeviceSvg(seedKey, shape, palette = ['#f472b6', '#fce7f3', '#db2777']) {
   let hash = 0;
   const str = String(seedKey || 'tama');
   for (let i = 0; i < str.length; i++) {
@@ -1328,25 +1364,17 @@ function buildSimplifiedDeviceSvg(seedKey, shape, palette = ['#f472b6', '#fce7f3
   const accent = palette[2] || '#db2777';
   const dark = '#2d2638';
 
-  const variant = h % 3;
-  let innerPixel = `
-    <rect x="11" y="10" width="2" height="2" fill="${dark}"/>
-    <rect x="17" y="10" width="2" height="2" fill="${dark}"/>
-    <rect x="13" y="14" width="4" height="2" fill="${dark}"/>
-  `;
-  if (variant === 1) {
-    innerPixel = `
-      <rect x="10" y="9" width="3" height="3" fill="${dark}"/>
-      <rect x="17" y="9" width="3" height="3" fill="${dark}"/>
-      <rect x="12" y="14" width="6" height="1.5" fill="${dark}"/>
+  const screenStyle = h % 3;
+  let screenInner = `<rect x="10.5" y="9.5" width="9" height="6.5" rx="1.5" fill="#ffffff" opacity="0.75"/>`;
+  if (screenStyle === 1) {
+    screenInner = `
+      <rect x="10.5" y="9.5" width="9" height="6.5" rx="1.5" fill="#ffffff" opacity="0.65"/>
+      <line x1="11.5" y1="12.5" x2="18.5" y2="12.5" stroke="${accent}" stroke-width="1.2" stroke-dasharray="2 1.5"/>
     `;
-  } else if (variant === 2) {
-    innerPixel = `
-      <rect x="11" y="10" width="2" height="2" fill="${dark}"/>
-      <rect x="17" y="10" width="2" height="2" fill="${dark}"/>
-      <rect x="10" y="12" width="2" height="1.5" fill="${accent}"/>
-      <rect x="18" y="12" width="2" height="1.5" fill="${accent}"/>
-      <rect x="14" y="14" width="2" height="1.5" fill="${dark}"/>
+  } else if (screenStyle === 2) {
+    screenInner = `
+      <rect x="10.5" y="9.5" width="9" height="6.5" rx="1.5" fill="#ffffff" opacity="0.65"/>
+      <rect x="13" y="11" width="4" height="3.5" rx="0.8" fill="${accent}" opacity="0.35"/>
     `;
   }
 
@@ -1366,7 +1394,7 @@ function buildSimplifiedDeviceSvg(seedKey, shape, palette = ['#f472b6', '#fce7f3
       <path d="M15 4 C9 4 5.5 10.5 5.5 17.5 C5.5 23.5 9.8 27 15 27 C20.2 27 24.5 23.5 24.5 17.5 C24.5 10.5 21 4 15 4 Z"
         fill="${shellMain}" stroke="${dark}" stroke-width="1.6"/>
       <rect x="8.5" y="7.5" width="13" height="10.5" rx="2.5" fill="${screenBg}" stroke="${dark}" stroke-width="1.3"/>
-      ${innerPixel}
+      ${screenInner}
       <circle cx="10.5" cy="21.5" r="1.4" fill="#fff" opacity="0.85"/>
       <circle cx="15" cy="22.5" r="1.4" fill="#fff" opacity="0.85"/>
       <circle cx="19.5" cy="21.5" r="1.4" fill="#fff" opacity="0.85"/>
@@ -1380,20 +1408,20 @@ function getArtworkByWikiKey(wikiKey, shape, palette, customUrl = '') {
   if (isValidWikiArtworkUrl(wikiUrl)) {
     return { url: wikiUrl, source: '官方立繪', type: 'wiki' };
   }
-  return { url: '', source: '電子機簡化', type: 'illus', svg: buildSimplifiedDeviceSvg(wikiKey, shape, palette) };
+  return { url: '', source: '電子機外型', type: 'illus', svg: buildFacelessDeviceSvg(wikiKey, shape, palette) };
 }
 
 function renderAvatarHtml(char, size = 72) {
   const palette = char.palette || ['#f472b6', '#fce7f3', '#db2777'];
   const info = getArtworkByWikiKey(char.wikiName, char.shape, palette, state.customImages[char.id]);
   const badgeCls = info.type === 'custom' ? 'custom' : (info.type === 'illus' ? 'illus' : '');
-  const fallbackDevice = buildSimplifiedDeviceSvg(char.wikiName || char.id, char.shape, palette);
+  const fallbackShell = buildFacelessDeviceSvg(char.wikiName || char.id, char.shape, palette);
 
   const inner = info.url
     ? `<img src="${info.url}" alt="${char.name}" referrerpolicy="no-referrer"
          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-       <div class="tama-device-wrap" style="display:none;">${fallbackDevice}</div>`
-    : `<div class="tama-device-wrap">${info.svg}</div>`;
+       <div class="tama-shell-wrap" style="display:none;">${fallbackShell}</div>`
+    : `<div class="tama-shell-wrap">${info.svg}</div>`;
 
   return `
     <div class="tama-avatar" style="width:${size}px;height:${size}px;" onclick="event.stopPropagation();openLightbox('${char.id}')">
@@ -1405,17 +1433,17 @@ function renderAvatarHtml(char, size = 72) {
 
 function renderStageDeviceHtml(wikiKey, shape, palette, size = 58) {
   const wikiUrl = imgCache[wikiKey];
-  const fallbackDevice = buildSimplifiedDeviceSvg(wikiKey, shape, palette);
+  const fallbackShell = buildFacelessDeviceSvg(wikiKey, shape, palette);
   if (isValidWikiArtworkUrl(wikiUrl)) {
     return `
       <div style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;">
         <img src="${wikiUrl}" alt="" referrerpolicy="no-referrer" style="width:92%;height:92%;object-fit:contain;"
           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-        <div class="tama-device-wrap" style="display:none;width:100%;height:100%;">${fallbackDevice}</div>
+        <div class="tama-shell-wrap" style="display:none;width:100%;height:100%;">${fallbackShell}</div>
       </div>
     `;
   }
-  return `<div class="tama-device-wrap" style="width:${size}px;height:${size}px;">${fallbackDevice}</div>`;
+  return `<div class="tama-shell-wrap" style="width:${size}px;height:${size}px;">${fallbackShell}</div>`;
 }
 
 // ==================== 4. HELPERS & FORMATTING ====================
@@ -1463,7 +1491,7 @@ function populateFilters() {
     foods.forEach(f => {
       const opt = document.createElement('option');
       opt.value = f;
-      opt.textContent = `${FOOD_META[f]?.emoji || '🍽️'} ${f}`;
+      opt.textContent = f;
       sel.appendChild(opt);
     });
   });
@@ -1577,7 +1605,7 @@ function renderFullEvolutionChart() {
       <div class="matrix-branch-card" style="border-top:3px solid ${shell.color};">
         <div class="matrix-branch-top">
           <div style="display:flex;align-items:center;gap:8px;">
-            ${renderFoodVisualIconHtml(food, 34)}
+            ${renderFoodVisualIconHtml(food, 36)}
             <div>
               <div style="font-size:11px;font-weight:900;color:${shell.color};">${shell.name.replace('機','')} · ${teenName}</div>
               ${renderFoodBadgeHtml(food)}
@@ -1591,7 +1619,7 @@ function renderFullEvolutionChart() {
             const info = getArtworkByWikiKey(c.wikiName, c.shape, c.palette, state.customImages[c.id]);
             const sprite = info.url
               ? `<img src="${info.url}" alt="${c.name}" referrerpolicy="no-referrer" style="width:34px;height:34px;object-fit:contain;" />`
-              : `<div class="tama-device-wrap" style="width:34px;height:34px;">${info.svg}</div>`;
+              : `<div class="tama-shell-wrap" style="width:34px;height:34px;">${info.svg}</div>`;
             return `
               <div class="mini-tree-node ${isOwned ? 'owned' : ''}" onclick="openDetailModal('${c.id}')" title="${c.name}（${formatCareLabel(c.care)}）">
                 <span class="mini-cond">${c.care === 'secret' ? '通訊' : c.care}</span>
@@ -1660,7 +1688,7 @@ function renderOverview() {
             ${shellBranches.map(([, teenName, , food, adults]) => `
               <div class="branch-row">
                 <div class="teen-box">
-                  ${renderFoodVisualIconHtml(food, 52)}
+                  ${renderFoodVisualIconHtml(food, 54)}
                   <div style="font-weight:800;font-size:13px;margin-top:2px;">${teenName}</div>
                   ${renderFoodBadgeHtml(food)}
                 </div>
@@ -1967,7 +1995,7 @@ function renderTracker() {
         <div class="step-box">
           <div><b>1. 場景細胞：</b>${c.cell}</div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-            ${renderFoodVisualIconHtml(c.food, 36)}
+            ${renderFoodVisualIconHtml(c.food, 38)}
             <div><b>2. 兒童餵食：</b>${renderFoodBadgeHtml(c.food)}（進化為 ${c.teenName}）</div>
           </div>
           <div style="margin-top:4px;"><b>3. 青年條件：</b>${formatCareLabel(c.care)}</div>
@@ -2120,7 +2148,7 @@ function openDetailModal(charId) {
       <div style="font-weight:800;margin-bottom:4px;">完整三階段進化路線</div>
       <div><b>第 1 步（Baby 細胞）：</b>${c.cell} ➔ <b>${c.baby}</b></div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-        ${renderFoodVisualIconHtml(c.food, 36)}
+        ${renderFoodVisualIconHtml(c.food, 38)}
         <div><b>第 2 步（兒童期餵食）：</b>${renderFoodBadgeHtml(c.food)} ➔ <b>${c.teenName}</b></div>
       </div>
       <div style="margin-top:4px;"><b>第 3 步（青年期照料）：</b><span style="color:#be185d;font-weight:800;">${formatCareLabel(c.care)}</span> ➔ <b>${c.name}</b></div>
